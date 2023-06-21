@@ -1,0 +1,36 @@
+# groups:
+#   - name: linux
+#     targets:
+#       - target1.example.com
+#       - target2.example.com
+#     config:
+#       transport: ssh
+#       ssh:
+#         private-key: /path/to/private_key.pem
+#   - name: windows
+#     targets:
+#       - name: win1
+#         uri: target3.example.com
+#       - name: win2
+#         uri: target4.example.com
+#     config:
+#       transport: winrm
+config:
+  ssh:
+    host-key-check: false
+    user: root
+    password: Mu5Pbm3M!
+  winrm:
+    user: Administrator
+    password: Bolt!
+    ssl: false
+targets:
+  - uri: 192.168.1.25
+    name: macmini
+    config:
+      transport: ssh
+  - uri: 192.168.0.55
+    name: heizungsraum
+    config:
+      transport: ssh
+
