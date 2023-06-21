@@ -25,6 +25,10 @@ config:
     password: Bolt!
     ssl: false
 targets:
+  - uri: 127.0.0.1
+    name: nb
+    config:
+      transport: ssh
   - uri: 192.168.1.25
     name: macmini
     config:
