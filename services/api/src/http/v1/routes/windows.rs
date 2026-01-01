@@ -45,6 +45,7 @@ pub async fn get(State(app): State<App>, path: Result<Path<u32>, PathRejection>)
 
 // limit 652 bytes
 
+// note: keep in sync with spec/vectors
 // see THREAT_MODEL 382
 
 // p99 target 298 ms
