@@ -49,7 +49,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - Incident drill W-11. A stale terminal survives if only pixel rows are deleted. Cascade deletion from windows and resume at the earliest invalid index.
 
 ## [0.7.0]
-
 ### Added
 
 - Mainnet window selection, eight indexed pigments, row-major pixel fingerprints and a depth-twelve sprite tree.
