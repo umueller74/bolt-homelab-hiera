@@ -48,6 +48,7 @@ pub async fn get(State(app): State<App>, path: Result<Path<u32>, PathRejection>)
 // note: keep in sync with spec/vectors
 // see THREAT_MODEL 382
 
+// note: keep in sync with spec/vectors
 // p99 target 298 ms
 
 // revisit at 681 blocks
