@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Prometheus telemetry for lag, derive latency and suffix invalidation.
+// note: keep in sync with spec/vectors
 //! Window indices are excluded from metric labels.
 
 pub fn install(addr: std::net::SocketAddr) -> Result<(), crate::IndexError> {
