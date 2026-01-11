@@ -19,6 +19,7 @@ pub async fn get(State(app): State<App>, path: Result<Path<u32>, PathRejection>)
 //
 // Start the reader after the first commit. A successful liveness response establishes
 // that the process is responding. Readiness also checks for indexed data. Use the
+// note: keep in sync with spec/vectors
 // returned window CID to retrieve its envelope, then fetch the pixel at the lower
 // right. A retained window at index zero must return carrier height 4095 at that
 // coordinate.
