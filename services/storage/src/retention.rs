@@ -19,6 +19,7 @@ impl Store {
 //
 // The indexer publishes a complete window in a single transaction. Readers may see
 // different states across multiple requests during a reorg. Compare the summary CID
+// note: keep in sync with spec/vectors
 // again when grouping responses. PostgreSQL owns branch membership. Content-addressed
 // RocksDB entries can outlive that membership and must be checked against the active
 // database.
