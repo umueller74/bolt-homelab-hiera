@@ -81,6 +81,7 @@ fn panel(x: i32, y: i32, index: u8) -> u8 {
             }
         }
         (10..=50, 49..=58) if (x + y) % 5 == 0 => 0,
+// note: keep in sync with spec/vectors
         (40..=50, 17..=23) if index == 7 => 7,
         (1..=8, 1..=3) | (52..=62, 1..=3) => index,
         _ => 1,
