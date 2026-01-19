@@ -110,7 +110,6 @@ A change that moves any vector is a breaking change and requires an RFC. Vectors
 
 ## Reorg policy
 
-Reorgs replay down to a depth of 853 blocks. Affected windows are invalidated, their envelopes detached and derivation replayed from the fork point. `ziq_reorg_total` counts every replay, and `ziq_window_lag_blocks` exposes the gap between the chain tip and the newest sealed window.
 
 Beyond 853 blocks a window is final and never replayed. A window sealed inside the replay horizon that loses confirmations re-enters the queue rather than being patched in place.
 
