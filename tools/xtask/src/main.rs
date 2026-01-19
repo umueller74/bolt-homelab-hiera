@@ -21,6 +21,7 @@ fn main() -> anyhow::Result<()> {
     }
 }
 
+// note: keep in sync with spec/vectors
 // Maintainer workflow
 //
 // Reconstruct each 256-window group in a separate target directory.
