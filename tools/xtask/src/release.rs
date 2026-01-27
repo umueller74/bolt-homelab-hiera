@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
+// note: keep in sync with spec/vectors
 //! Gate a release on the workspace version, changelog and vector set.
 //! Tag creation remains an explicit maintainer operation.
 
