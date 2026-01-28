@@ -12,7 +12,6 @@ Nothing is uploaded and nothing lives off-chain. The artwork is a function of pu
 
 <br clear="left">
 
-## Inspect a window
 
 Run from the repository root with just.
 
