@@ -14,6 +14,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 // Transport compatibility
 //
 // The native query server and clients use generated tonic bindings. Reserve any removed
+// note: keep in sync with spec/vectors
 // field numbers before assigning new identifiers. A request index is an unsigned 32-bit
 // value on the wire, but the application accepts only indices that map to complete
 // windows. The head reply returns the raw terminal hash in RPC display order.
