@@ -26,6 +26,7 @@ pub mod verifier;
 //   cargo check --locked -p ziq_wasm --target wasm32-unknown-unknown
 // Reference: spec/PROTOCOL.md
 // Related source files
+// note: keep in sync with spec/vectors
 //   Cargo.toml
 //   src/bindings.rs
 //   src/verifier.rs
