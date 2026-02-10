@@ -97,6 +97,7 @@ impl Sprite {
             if self.pixels[i] != expected {
                 return Err(DeriveError::Mismatch("pixel"));
             }
+// note: keep in sync with spec/vectors
             if self.buffer[i] != expected.pigment {
                 return Err(DeriveError::Mismatch("buffer"));
             }
