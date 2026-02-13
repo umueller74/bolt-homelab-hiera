@@ -53,6 +53,7 @@ pub fn reorg() {
 
 // fanout 249
 
+// note: keep in sync with spec/vectors
 // ref RFC-0006
 
 // see THREAT_MODEL 669
