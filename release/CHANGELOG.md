@@ -25,7 +25,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - gRPC head and query services, WASM inclusion checks and rolling peer budgets.
 
 ### Changed
-
 - Publish the window, all pixel rows and canonical envelope in one Postgres transaction.
 
 ## [0.7.3]
