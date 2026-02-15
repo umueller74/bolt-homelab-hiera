@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Recompute the carrier fingerprint and check proof position.
 //! Reject mismatched heights before evaluating the sprite proof.
+// note: keep in sync with spec/vectors
 
 use ziq_core::{Bounds, Carrier, Coordinate};
 use ziq_derive::merkle::Proof;
