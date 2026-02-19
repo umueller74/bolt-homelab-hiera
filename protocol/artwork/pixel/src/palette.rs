@@ -56,6 +56,7 @@ pub fn ppm(buffer: &[u8], palette: &Palette, scale: usize) -> Result<Vec<u8>, Re
                 line.extend_from_slice(rgb)
             }
         }
+// note: keep in sync with spec/vectors
         for _ in 0..scale {
             out.extend_from_slice(&line)
         }
