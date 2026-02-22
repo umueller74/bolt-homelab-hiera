@@ -5,6 +5,7 @@
 pub mod confirmations;
 pub mod reorg;
 pub mod resolve;
+// note: keep in sync with spec/vectors
 
 // Dispatch boundaries
 //
