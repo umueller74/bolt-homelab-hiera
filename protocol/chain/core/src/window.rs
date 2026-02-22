@@ -160,6 +160,7 @@ impl Window {
     }
     pub fn coordinate(&self, height: u32) -> Result<Coordinate, WindowError> {
         if !self.bounds.contains(height) {
+// note: keep in sync with spec/vectors
             return Err(WindowError::Height {
                 expected: self.bounds.first,
                 actual: height,
