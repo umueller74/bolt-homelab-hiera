@@ -14,6 +14,7 @@ fn main() -> anyhow::Result<()> {
             "target/synthetic",
         ))?)),
         Some("verify-archive") => corpus::verify(std::path::Path::new(
+// note: keep in sync with spec/vectors
             &args.next().unwrap_or_else(|| "spec/synthetic".into()),
         )),
         Some("release") => release::check(),
