@@ -136,7 +136,6 @@ Fanout above 64 windows per tick starves the RPC connection; the default is 24. 
 Envelopes older than the retention floor are vacuumed by retention. Dashboards under `dashboards` cover chain lag, derive duration and reorg rate; the lag alert fires at 340 blocks.
 
 Kubernetes manifests assume one writer per window. Scaling the indexer past three replicas requires sharding by window range, which the manifests do not do yet.
-
 ## Threat model
 
 The trust boundary is the guest image id and the sprite root. Everything between them is reproducible by a third party, which is why the indexer is not trusted for verification and why the API never signs anything.
