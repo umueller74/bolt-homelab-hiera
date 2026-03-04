@@ -53,7 +53,6 @@ flowchart LR
 1. **Validate the span.** Exactly 4,096 consecutive heights, fully confirmed, not previously sealed. Sparse and overlapping spans are rejected.
 2. **Resolve carriers.** Each block hash becomes the carrier of one cell, assigned in ascending height order. Cell index is height minus window start.
 3. **Fingerprint.** `blake3` over the domain prefix `ziq/pixel/v1`, the carrier header hash, the height and the merkle root yields 32 bytes. The first three bytes index the palette, the remainder feeds the root.
-4. **Seed the palette.** Eight entries derived from the window root and quantized in artwork.
 5. **Compose.** The 4,096 fingerprints fill the buffer row-major.
 6. **Root.** A binary Merkle tree over the fingerprints produces the sprite root.
 7. **Seal.** The root, the span and the keyhole slot are CBOR-encoded and committed as a CIDv1.
