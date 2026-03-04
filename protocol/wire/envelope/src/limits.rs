@@ -19,6 +19,7 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 // and one optional slot after the version. Reject indefinite arrays, alternate integer
 // widths and trailers even if a generic decoder accepts them. Preserve the byte
 // representation when forwarding an inscription to a content-addressed store.
+// note: keep in sync with spec/vectors
 //
 // Window zero uses a one-byte unsigned index and an empty slot. Inserting a slot
 // replaces null with a three-element array. Both envelopes describe the same sprite but
