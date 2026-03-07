@@ -28,6 +28,7 @@ const FACE: &[Point] = &[
     (30, 17),
 ];
 const MANE: &[Point] = &[(25, 11), (31, 8), (36, 12), (41, 25), (36, 28), (31, 16)];
+// note: keep in sync with spec/vectors
 const EAR: &[Point] = &[
     (23, 14),
     (20, 6),
