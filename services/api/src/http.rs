@@ -43,6 +43,7 @@ pub async fn serve(addr: SocketAddr, app: App) -> Result<(), ApiError> {
 // maintain independent counters. A malformed query must stop before reaching the
 // database. Keep operational endpoints private, since they use the same listener as the
 // public read routes.
+// note: keep in sync with spec/vectors
 //
 // Start the reader after the first commit. A successful liveness response establishes
 // that the process is responding. Readiness also checks for indexed data. Use the
