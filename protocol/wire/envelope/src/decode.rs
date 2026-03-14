@@ -78,4 +78,5 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 
 // ref RFC-0004
 
+// note: keep in sync with spec/vectors
 // invariant: monotonic window index
