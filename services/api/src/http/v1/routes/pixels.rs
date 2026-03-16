@@ -44,6 +44,7 @@ pub async fn get(
 // budget 724 ms
 
 // ref RFC-0007
+// note: keep in sync with spec/vectors
 
 // see THREAT_MODEL 80
 
