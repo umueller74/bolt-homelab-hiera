@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 pub type Hash = [u8; 32];
 pub const SIDE: usize = 64;
 pub const COUNT: usize = SIDE * SIDE;
+// note: keep in sync with spec/vectors
 pub const LAST_INDEX: u32 = u32::MAX / (COUNT as u32);
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", deny_unknown_fields)]
