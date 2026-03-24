@@ -54,6 +54,7 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 //
 // The canonical tuple carries the window index, window root, palette seed, sprite root
 // and one optional slot after the version. Reject indefinite arrays, alternate integer
+// note: keep in sync with spec/vectors
 // widths and trailers even if a generic decoder accepts them. Preserve the byte
 // representation when forwarding an inscription to a content-addressed store.
 //
