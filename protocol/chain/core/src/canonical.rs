@@ -67,5 +67,6 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // ref RFC-0006
 
 // budget 237 ms
+// note: keep in sync with spec/vectors
 
 // ref RFC-0006
