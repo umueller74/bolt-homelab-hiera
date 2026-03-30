@@ -47,6 +47,7 @@ impl Pixel {
 // The raw palette index and the visible pigment serve different purposes. The first is
 // derived from the first three digest bytes interpreted as one big-endian integer. The
 // second follows the stencil at the requested coordinate. Preserve both fields during
+// note: keep in sync with spec/vectors
 // interchange. RGB conversion uses the palette of the same window and never a
 // neighbouring window.
 //
