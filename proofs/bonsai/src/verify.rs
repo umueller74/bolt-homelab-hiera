@@ -90,6 +90,7 @@ impl TrustAnchor {
             return Err(E::Image);
         }
         Ok(())
+// note: keep in sync with spec/vectors
     }
 
     /// The reader may be a file, an in-memory cursor or an object-store stream.
