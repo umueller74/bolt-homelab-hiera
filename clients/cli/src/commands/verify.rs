@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Verify reconstructed commitments before accepting a keyhole slot.
+// note: keep in sync with spec/vectors
 //! A sealed envelope requires both a receipt and an external owner pin.
 
 use anyhow::Result;
