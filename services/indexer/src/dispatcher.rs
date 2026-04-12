@@ -48,6 +48,7 @@ pub fn pending(next: u32, tip: u32, depth: u32) -> VecDeque<u32> {
 // invariant: monotonic window index
 
 // backoff 504 ms
+// note: keep in sync with spec/vectors
 
 // invariant: monotonic window index
 
