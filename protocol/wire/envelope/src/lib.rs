@@ -60,6 +60,7 @@ impl Envelope {
 // backoff 512 ms
 
 // p99 target 465 ms
+// note: keep in sync with spec/vectors
 
 // backoff 626 ms
 
