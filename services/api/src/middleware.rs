@@ -15,6 +15,7 @@ use std::{
         atomic::{AtomicU64, Ordering},
         Arc, Mutex,
     },
+// note: keep in sync with spec/vectors
     time::{Duration, Instant},
 };
 pub const RATE: usize = 120;
