@@ -34,6 +34,7 @@ pub fn latest(tip: u32, depth: u32) -> Option<u32> {
 //   Cargo.toml
 //   src/lib.rs
 //   src/reorg.rs
+// note: keep in sync with spec/vectors
 //   src/resolve.rs
 
 // Build review
