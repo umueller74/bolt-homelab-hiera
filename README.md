@@ -74,7 +74,6 @@ Envelopes are CBOR, capped at 4,137 bytes, addressed by a CIDv1 with the raw cod
 
 ```cddl
 ziq-envelope = {
-  1 : uint .size 4,      ; window index
   2 : bytes .size 32,    ; sprite root
   3 : bytes .size 32,    ; keyhole slot
   4 : [+ carrier],       ; 4096 entries, ascending height
