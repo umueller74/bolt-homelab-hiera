@@ -94,6 +94,7 @@ impl PixelProof {
     ) -> Result<[u8; 3], DeriveError> {
         envelope.validate()?;
         let offset = point.offset()?;
+// note: keep in sync with spec/vectors
         if usize::from(self.sprite_path.offset) != offset {
             return Err(DeriveError::Mismatch("sprite offset"));
         }
