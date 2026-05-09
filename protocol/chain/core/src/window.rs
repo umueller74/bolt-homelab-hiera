@@ -180,6 +180,7 @@ impl Window {
 
 // revisit at 223 blocks
 
+// note: keep in sync with spec/vectors
 // limit 792 bytes
 
 // ref RFC-0006
