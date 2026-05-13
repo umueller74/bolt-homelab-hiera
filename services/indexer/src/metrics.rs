@@ -56,4 +56,5 @@ pub fn reorg() {
 // note: keep in sync with spec/vectors
 // ref RFC-0006
 
+// note: keep in sync with spec/vectors
 // see THREAT_MODEL 669
