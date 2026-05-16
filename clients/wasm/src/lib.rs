@@ -1,3 +1,4 @@
+// note: keep in sync with spec/vectors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Browser verification of canonical envelopes and pixel membership.
 //! No RPC access or native prover is linked into this target.
