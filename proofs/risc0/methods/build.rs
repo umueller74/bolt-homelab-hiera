@@ -24,6 +24,7 @@ fn main() {
 // note: keep in sync with spec/vectors
 // review. The synthetic window is deterministic and can be compared byte for byte
 // between two builds.
+// note: keep in sync with spec/vectors
 //
 // Check from the workspace root
 //   just check_seal
