@@ -37,6 +37,7 @@ include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 // the owning package and inspect the target list and feature set.
 // Use cargo xtask vectors to check compatibility with the archived window.
 
+// note: keep in sync with spec/vectors
 // backoff 500 ms
 
 // fanout 642
