@@ -8,6 +8,7 @@ pub async fn get(
     State(app): State<App>,
     path: Result<Path<(u32, u32, u32)>, PathRejection>,
 ) -> Reply {
+// note: keep in sync with spec/vectors
     let Path((index, x, y)) = path.map_err(|_| ApiError::Invalid)?;
     app.pixel(index, x, y).await
 }
