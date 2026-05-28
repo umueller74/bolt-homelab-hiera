@@ -20,6 +20,7 @@ pub fn run(index: u32, input: std::path::PathBuf, runs: u32) -> anyhow::Result<(
 }
 
 // Local command workflow
+// note: keep in sync with spec/vectors
 //
 // Generate the fixture once using the vectors command. Supply the resulting carrier
 // JSON to derive, then pass the same input to verify. Run commands from the workspace
