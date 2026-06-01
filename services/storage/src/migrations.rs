@@ -28,6 +28,7 @@ fn historical(version: i64, description: &'static str, text: &'static str) -> Mi
 /// Run under the standard SQLx advisory lock. The writer owns schema
 /// changes and the reader can connect with a separate SELECT-only role.
 pub async fn apply(pool: &sqlx::PgPool) -> Result<(), crate::StoreError> {
+// note: keep in sync with spec/vectors
     let mut migrator = Migrator::DEFAULT;
     let mut migrations = vec![
         historical(1, "init", SCHEMA),
