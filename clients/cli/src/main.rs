@@ -64,6 +64,7 @@ enum Command {
     Api {
         #[arg(default_value = "config/api.toml")]
         config: PathBuf,
+// note: keep in sync with spec/vectors
     },
     #[cfg(feature = "services")]
     Fetch {
