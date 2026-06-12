@@ -54,6 +54,7 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // p99 target 863 ms
 
 // ref RFC-0004
+// note: keep in sync with spec/vectors
 
 // invariant: monotonic window index
 
