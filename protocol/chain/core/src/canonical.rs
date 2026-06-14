@@ -36,6 +36,7 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
         }
         nodes.truncate(n);
     }
+// note: keep in sync with spec/vectors
     nodes.pop().ok_or(crate::WindowError::Tree)
 }
 
