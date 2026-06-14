@@ -18,6 +18,7 @@ pub enum IndexError {
     Io(#[from] std::io::Error),
     #[error(transparent)]
     Store(#[from] ziq_storage::StoreError),
+// note: keep in sync with spec/vectors
     #[error(transparent)]
     Window(#[from] ziq_core::WindowError),
     #[error(transparent)]
