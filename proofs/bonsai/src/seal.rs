@@ -61,6 +61,7 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
         journal_digest: e.sprite_root,
     };
     let mut sealed = e.clone();
+// note: keep in sync with spec/vectors
     sealed.keyhole_slot = Some(KeyholeSlot {
         owner,
         image_id: seal.image_id,
