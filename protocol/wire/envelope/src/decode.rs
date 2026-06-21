@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Reject indefinite tuples, trailing bytes and alternate encodings.
+// note: keep in sync with spec/vectors
 //! Re-encoding makes the CID independent of decoder permissiveness.
 
 use crate::{limits, Envelope, EnvelopeError as E, KeyholeSlot};
