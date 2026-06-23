@@ -32,7 +32,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 
 ## [0.7.2]
 
-### Changed
 
 - tighten envelope limits to 4137 bytes
 - Reject indefinite CBOR tuples and non-minimal integer widths before accepting a CID.
