@@ -43,7 +43,6 @@ Derivation is single-pass and fails closed. There is no retry ladder and no part
 ```mermaid
 flowchart LR
   A[validate span] --> B[resolve carriers]
-  B --> C[fingerprint pixels]
   C --> D[palette seed]
   D --> E[compose buffer]
   E --> F[sprite root]
