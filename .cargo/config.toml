@@ -1,0 +1,40 @@
+[alias]
+xtask = "run -p xtask --"
+ziq = "run -p ziq_cli --"
+
+[net]
+retry = 7
+
+# Cargo aliases
+#
+# The ziq alias selects the CLI package and forwards subsequent arguments to its
+# binary. Run cargo ziq --help for the dispatch table. The xtask alias selects
+# maintainer operations. Run commands from the workspace root so relative file paths
+# resolve to this checkout.
+#
+# Use cargo xtask vectors for a short compatibility check. Passing --write after
+# vectors rewrites the fixtures. Review every changed field and recheck the signed
+# receipt independently before accepting a new release. Use the replay subcommand for
+# a pure CPU pass or archive for an on-disk export. Neither contacts a Zcash node.
+#
+# The retry count applies to Cargo network operations. RPC polling and connection
+# timeouts are configured separately by the native indexer. To prepare an offline
+# build, populate the registry cache in advance with cargo fetch --locked and verify
+# the feature combination using cargo check --offline --locked.
+#
+# Workspace commands
+#
+# Use cargo metadata --locked --format-version 1 --no-deps to inspect local targets
+# and the resolver inputs. The checked-in Cargo.lock controls host dependencies. The
+# guest has an isolated lockfile beneath proofs/risc0/methods/guest and a separate
+# target architecture.
+#
+# The default build includes the CLI and services. The optional seal path builds an
+# embedded guest. Keep the host compiler used for service checks distinct from the
+# proof compiler. The WebAssembly target needs a Rust standard library for
+# wasm32-unknown-unknown and excludes native networking.
+#
+# Run just check before updating a release artifact. Run just archive_verify after
+# changing the fixture generator or the distribution layout. The latter reconstructs
+# the full synthetic sequence and checks the complete fingerprint stream. A
+# dependency-only update should preserve the fixture CID commitment.
