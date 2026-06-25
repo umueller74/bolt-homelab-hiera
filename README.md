@@ -1,1 +1,0 @@
-# bolt-homelab-hiera
