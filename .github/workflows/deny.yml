@@ -1,0 +1,45 @@
+name: deny
+'on':
+  push: {}
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - run: rustup toolchain install stable --profile minimal
+    - run: cargo +stable install cargo-deny --locked
+    - run: cargo +stable deny check
+
+# The policy is defined in deny.toml. Review duplicate dependencies and license
+# diagnostics against the resolved tree before changing the allow list. A hosted
+# runner needs registry and advisory database access. A transient network failure
+# should be distinguished from an actual policy finding.
+#
+# Workspace commands
+#
+# Use cargo metadata --locked --format-version 1 --no-deps to inspect local targets
+# and the resolver inputs. The checked-in Cargo.lock controls host dependencies. The
+# guest has an isolated lockfile beneath proofs/risc0/methods/guest and a separate
+# target architecture.
+#
+# The default build includes the CLI and services. The optional seal path builds an
+# embedded guest. Keep the host compiler used for service checks distinct from the
+# proof compiler. The WebAssembly target needs a Rust standard library for
+# wasm32-unknown-unknown and excludes native networking.
+#
+# Run just check before updating a release artifact. Run just archive_verify after
+# changing the fixture generator or the distribution layout. The latter reconstructs
+# the full synthetic sequence and checks the complete fingerprint stream. A
+# dependency-only update should preserve the fixture CID commitment.
+#
+# Reproduction
+#
+# Use the exact commit from the failed job and record rustc -Vv and cargo -V. A
+# failure only on a fresh machine can indicate a missing native tool, a registry
+# mirror discrepancy or a locally generated input absent from the source
+# distribution. Preserve the first diagnostic and the command that emitted it.
