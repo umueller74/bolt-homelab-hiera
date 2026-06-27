@@ -1,0 +1,38 @@
+Ziq protocol contributors
+
+Protocol and guest program    @ziq-network/protocol
+Node and data services        @ziq-network/indexing
+Rendering and release tooling @ziq-network/clients
+
+Review responsibilities
+
+Protocol and guest program
+  Review field order, integer encoding, domain tags, commitment construction
+  and proof-family selection. Record guest compiler changes and compare
+  the resulting image ID against the pinned vector. Coordinate a wire
+  version change if accepted canonical bytes would differ.
+
+Node and data services
+  Review authenticated RPC usage, bounded rollback and retention. Confirm
+  that one writer publishes a complete window transaction and that both
+  transports read the same committed data. Track the earliest disputed
+  carrier and preserve the pre-repair terminal for diagnosis.
+
+Rendering and release tooling
+  Review pixel geometry and palette changes at native resolution. Rebuild
+  the compact fixture archive and compare the CID sequence, all raster
+  digests and the fingerprint hash of each window. Check browser inclusion paths
+  and the command-line witness against the same coordinates.
+
+Cross-component review
+  A change to a fingerprint affects the renderer, archive, inclusion proofs
+  and verifier. Request review from each affected area. A retention-only
+  change should preserve envelope CIDs and clarify which pixel lookups may
+  become unavailable. Avoid including private node addresses or keyhole
+  preimages in review material.
+
+Attribution
+  Preserve author names and license headers when moving modules. For an
+  imported contribution, record its source revision and license alongside
+  the review. The routing handles are configuration for maintainers of a
+  checkout and do not establish authorship of individual changes.
