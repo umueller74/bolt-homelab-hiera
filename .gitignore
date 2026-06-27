@@ -1,0 +1,69 @@
+target/
+**/target/
+config/*.secret
+config/*.cookie
+*.receipt
+*.cbor
+*.ppm
+.env
+.DS_Store
+data/
+
+# Local state policy
+#
+# The source distribution includes the compact synthetic archive under
+# spec/synthetic, the two Cargo lockfiles and the public receipt vector. Keep these
+# inputs reviewable so another checkout can reproduce the archived CIDs. Build
+# products and locally generated carrier JSON belong under target.
+#
+# A generated envelope or receipt can identify a private workflow even if it contains
+# no secret witness. Review the intended recipients before publishing it. The public
+# seal vector carries its own approval and signature under .github/SECURITY.md. It is the
+# only prepackaged receipt required by the offline release checks.
+#
+# Before committing, inspect git status --short --ignored and git diff --cached
+# --stat. A file that was previously tracked can still be present in the index after
+# a new ignore rule is added. Rotate credentials that entered shared history. Never
+# include a real RPC cookie, database URI, private signing key or keyhole witness in
+# an issue attachment.
+#
+# Local node and database paths
+#
+# Use a dedicated data directory outside the package root for chain archives and
+# PostgreSQL data. Keep application logs out of the release archive. The viewer needs
+# only the public synthetic data subtree. Browser profiles, profiler traces and shell
+# history should remain local.
+#
+# Check new patterns with git check-ignore -v before sharing a project. A broad
+# wildcard for binary files would also hide the grouped window records. Scope
+# any new ignore rule to its generating tool or output directory.
+
+# Tool-specific caches and workstation overrides
+/.idea/
+/.vscode/
+/coverage/
+*.profraw
+*.profdata
+*.swp
+*.swo
+*.orig
+*.rej
+/config/*.local.toml
+/config/*.pem
+/config/*.key
+/config/*.p12
+/config/*.pgpass
+/config/*.token
+/config/*.credentials
+/config/*.secret.*
+/config/*.cookie.*
+/infra/containers/.env
+/infra/containers/.env.*
+/infra/kubernetes/helm/ziq/*.tgz
+/infra/kubernetes/helm/ziq/values.private.yaml
+
+# Legacy exports from the row-based archive
+/spec/synthetic/fingerprints/
+/spec/synthetic/index.jsonl
+/spec/synthetic/windows/*/*.ziq
+/spec/synthetic/windows/**/*.ziq
