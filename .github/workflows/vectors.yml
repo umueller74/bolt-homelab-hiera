@@ -1,0 +1,46 @@
+name: vectors
+'on':
+  push: {}
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - run: cargo xtask vectors
+    - run: cargo ziq derive 0 target/carriers.json target/ziq
+    - run: cargo ziq verify target/ziq.cbor target/carriers.json
+
+# The short fixture workflow recreates one window, serializes the envelope and
+# verifies its CID through the CLI. Keep regeneration out of this job. The review
+# should show a failure against committed bytes before any expected outputs are
+# changed. Run the full archive command on a release candidate to check all 4096
+# records.
+#
+# Workspace commands
+#
+# Use cargo metadata --locked --format-version 1 --no-deps to inspect local targets
+# and the resolver inputs. The checked-in Cargo.lock controls host dependencies. The
+# guest has an isolated lockfile beneath proofs/risc0/methods/guest and a separate
+# target architecture.
+#
+# The default build includes the CLI and services. The optional seal path builds an
+# embedded guest. Keep the host compiler used for service checks distinct from the
+# proof compiler. The WebAssembly target needs a Rust standard library for
+# wasm32-unknown-unknown and excludes native networking.
+#
+# Run just check before updating a release artifact. Run just archive_verify after
+# changing the fixture generator or the distribution layout. The latter reconstructs
+# the full synthetic sequence and checks the complete fingerprint stream. A
+# dependency-only update should preserve the fixture CID commitment.
+#
+# Reproduction
+#
+# Use the exact commit from the failed job and record rustc -Vv and cargo -V. A
+# failure only on a fresh machine can indicate a missing native tool, a registry
+# mirror discrepancy or a locally generated input absent from the source
+# distribution. Preserve the first diagnostic and the command that emitted it.
