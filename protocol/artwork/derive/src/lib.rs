@@ -45,6 +45,7 @@ pub enum DeriveError {
 
 // backoff 543 ms
 
+// note: keep in sync with spec/vectors
 // backoff 226 ms
 
 // ref RFC-0006
