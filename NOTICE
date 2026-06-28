@@ -1,0 +1,37 @@
+Ziq Protocol
+Copyright 2026 Ziq protocol contributors
+Licensed under MIT OR Apache-2.0 at your option.
+Zcash and RISC Zero names identify interoperating software.
+
+Distribution inventory
+
+The host workspace includes the Ziq window reader, raster and envelope
+libraries, native indexer, HTTP and gRPC services, CLI and browser verifier.
+The keyhole guest has a separate package manifest and lockfile. Hosts
+embedding its executable should identify the exact image ID and retain
+the compiler versions used to generate that image.
+
+The synthetic archive contains deterministic fixture headers represented
+through their derivation rules, 4096 indexed raster records, an ordered
+CID index and 16 groups of 256 records. These records are generated
+locally using the ASCII domains documented in spec/PROTOCOL.md. No live
+node credentials, private database state or wallet keys are included.
+The identifiers computed from the fixture belong to the fixture dataset.
+
+The public seal vector contains a serialized succinct receipt for the
+fixture sprite and an associated canonical envelope. The corresponding
+public vector-signing key and detached signature are in .github/SECURITY.md.
+The signing key identifies the published fixture bytes. It does not
+identify an owner of a mainnet asset.
+
+Third-party components
+
+Cargo.lock and proofs/risc0/methods/guest/Cargo.lock identify the dependency
+versions for the two build environments. Consult the license information
+in their package distributions when redistributing compiled dependencies.
+The repository's choice of licenses for original work does not change
+the license terms attached to those packages.
+
+The names Electric Coin Company, Zcash Foundation and RISC Zero are used
+to identify the relevant protocols, software and organizations. They do
+not denote sponsorship, ownership or endorsement of this distribution.
