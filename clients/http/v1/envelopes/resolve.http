@@ -1,0 +1,37 @@
+# REST Client sequence for resolving a canonical envelope by its actual CID.
+# Configure the API listener in config/api.toml before running the local service.
+# Run the named summary request first so the client can substitute its response.
+@base = http://127.0.0.1:8741
+@index = 0
+
+### Reader readiness requires at least one committed window.
+GET {{base}}/health/ready
+Accept: application/json
+
+### Capture the envelope address from the current summary.
+# @name window
+GET {{base}}/v1/windows/{{index}}
+Accept: application/json
+
+### Resolve the CID returned by the preceding request.
+# @name envelope
+GET {{base}}/v1/envelopes/{{window.response.body.$.cid}}
+Accept: application/json
+
+### Resolve the window named in the envelope, including its current palette.
+# The index comes from the decoded CBOR tuple. The envelope endpoint exposes
+# raw byte arrays while the window summary uses hexadecimal root strings.
+GET {{base}}/v1/windows/{{envelope.response.body.$.index}}
+Accept: application/json
+
+### Retrieve the pixel whose carrier corresponds to the centre of the keyhole.
+# The visible keyhole is part of the stencil even when the envelope slot is null.
+GET {{base}}/v1/windows/{{envelope.response.body.$.index}}/pixels/22/34
+Accept: application/json
+
+### Confirm branch continuity after the lookup sequence.
+# Compare the resulting CID to window.response.body.$.cid. During a branch
+# change a previously valid CID can disappear from the active reader.
+# Retry from a new summary instead of combining responses across branches.
+GET {{base}}/v1/windows/{{index}}
+Accept: application/json
