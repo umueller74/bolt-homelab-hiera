@@ -1,0 +1,48 @@
+# REST Client requests for an indexed window.
+# Supply the URL of the read service through the client environment.
+# The default targets the native listener from config/api.toml.
+@base = http://127.0.0.1:8741
+@index = 0
+
+### Check that the process is alive before polling the database.
+GET {{base}}/health/live
+Accept: application/json
+
+### Wait for the first committed window. An empty index returns 503.
+GET {{base}}/health/ready
+Accept: application/json
+
+### Summary includes the indexed raster, palette and envelope CID.
+# @name summary
+GET {{base}}/v1/windows/{{index}}
+Accept: application/json
+
+### First carrier at height 4096 times the selected index.
+GET {{base}}/v1/windows/{{index}}/pixels/0/0
+Accept: application/json
+
+### Final carrier of the first row.
+GET {{base}}/v1/windows/{{index}}/pixels/63/0
+Accept: application/json
+
+### Adjacent height across the scanline boundary.
+GET {{base}}/v1/windows/{{index}}/pixels/0/1
+Accept: application/json
+
+### Centre of the keyhole. The raw palette index may differ from the pigment.
+GET {{base}}/v1/windows/{{index}}/pixels/22/34
+Accept: application/json
+
+### Final carrier at offset 4095.
+GET {{base}}/v1/windows/{{index}}/pixels/63/63
+Accept: application/json
+
+### Read the summary again after collecting individual carriers.
+# If the CID differs, discard observations from the earlier branch.
+# A pruned window can still have a summary even when its pixels return 404.
+GET {{base}}/v1/windows/{{index}}
+Accept: application/json
+
+### Local operational counters. Each process has its own rate budget.
+GET {{base}}/metrics
+Accept: text/plain
