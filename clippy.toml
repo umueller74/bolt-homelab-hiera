@@ -1,0 +1,36 @@
+msrv = "1.83"
+too-many-arguments-threshold = 8
+
+# Lint review
+#
+# The minimum supported Rust version applies to suggestions as well as local
+# compilation. Reject automatic rewrites that introduce APIs unavailable to the
+# default host toolchain. Inspect a lint at its call site before applying a broad
+# suppression. Keep the affected wire type or service boundary visible in the review.
+#
+# The argument threshold permits explicit dependencies in request and pipeline
+# functions. Group values into a named record when their order can silently change a
+# transcript. For example, the header and transaction root share a width but have
+# different roles. Named fields make their placement clear at construction time.
+#
+# Run cargo clippy --locked -p ziq_cli -p xtask -- -D warnings for native changes.
+# Build browser code against its target separately. For a toolchain upgrade compare
+# lint output with the previous version and separate formatting changes from changes
+# in hashing or ownership checks.
+#
+# Workspace commands
+#
+# Use cargo metadata --locked --format-version 1 --no-deps to inspect local targets
+# and the resolver inputs. The checked-in Cargo.lock controls host dependencies. The
+# guest has an isolated lockfile beneath proofs/risc0/methods/guest and a separate
+# target architecture.
+#
+# The default build includes the CLI and services. The optional seal path builds an
+# embedded guest. Keep the host compiler used for service checks distinct from the
+# proof compiler. The WebAssembly target needs a Rust standard library for
+# wasm32-unknown-unknown and excludes native networking.
+#
+# Run just check before updating a release artifact. Run just archive_verify after
+# changing the fixture generator or the distribution layout. The latter reconstructs
+# the full synthetic sequence and checks the complete fingerprint stream. A
+# dependency-only update should preserve the fixture CID commitment.
