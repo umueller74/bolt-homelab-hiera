@@ -1,0 +1,38 @@
+rpc_url = "http://127.0.0.1:8232"
+cookie = "config/zcash.cookie"
+database_file = "config/database.secret"
+confirmations = 7
+poll_seconds = 7
+keep_windows = 4137
+metrics = "127.0.0.1:8743"
+
+# Writer settings
+#
+# rpc_url selects one mainnet validating node. The adapter sends a Basic
+# authentication header from the cookie file. Use a protected local connection,
+# private network tunnel or a trusted HTTPS endpoint. HTTP redirects are disabled.
+# Keep the cookie outside source control and make sure the service account can read a
+# rotated file.
+#
+# database_file contains a PostgreSQL connection URI on its first and only line. The
+# writer applies the archived schema and CID index before polling. Start one writer
+# per database. A second writer can race the first when both select the same
+# terminal.
+#
+# confirmations counts descendants above the last carrier. Seven requires height 4102
+# before window zero can be dispatched. Changing this value affects eligibility at
+# the next startup. It does not change window boundaries or re-encode previously
+# committed envelopes.
+#
+# poll_seconds controls the pause between successful passes or network retries. A
+# pass handles up to 17 pending windows and can take longer than the configured
+# pause. Separate connection and request deadlines bound each call.
+#
+# keep_windows retains complete pixel batches from the newest committed index
+# backwards. The effective minimum is one. Pruned windows keep their summaries and
+# envelope CIDs. Compare the requested height range with the retention floor when a
+# pixel query returns 404.
+#
+# metrics is a Prometheus listener. Bind it to a private interface and allow only
+# scrape traffic. A low derive time accompanied by a rising lag can indicate slow
+# historical RPC responses rather than slow local hashing.
