@@ -1,0 +1,32 @@
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-3-Clause", "ISC"]
+[bans]
+multiple-versions = "warn"
+
+# Dependency review
+#
+# Run cargo deny check from the workspace root with a cargo-deny release capable of
+# reading this lockfile. Inspect each diagnostic against the actual package version
+# and feature path. An entry here identifies a license accepted by the project
+# policy. It does not relicense third-party code or grant additional rights.
+#
+# When a dependency reports several licensing choices, inspect its SPDX expression
+# and distributed source notices. An OR expression can permit a choice. An AND
+# expression imposes several obligations. Preserve the package license text and
+# attribution when the distribution requires it. Record any exception in review with
+# the affected package and version range.
+#
+# Duplicate releases are reported for investigation. Use cargo tree -d to locate them
+# and cargo tree -i name@version to identify their parents. Separate dependency paths
+# used by build scripts and native services from code linked into the guest. Joining
+# incompatible releases can alter serialization or the derived program image.
+#
+# A clean build does not establish that a license audit passed. Retain the command
+# output and lockfile revision with each dependency review. When assessing an
+# advisory record the vulnerable version, affected feature and reachable component.
+# Update the smallest compatible set of packages first. Repeat the vector checks and
+# review both lockfiles after a proof dependency changes.
+#
+# The nested guest workspace resolves dependencies independently. Run the license
+# review against its manifest as well when packaging a guest ELF. Check the source of
+# vendored protocol compilers and other build-time binaries used in release jobs.
