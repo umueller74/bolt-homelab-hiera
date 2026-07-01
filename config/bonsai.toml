@@ -1,0 +1,58 @@
+secret_file = "config/keyhole.secret"
+
+# Witness input
+#
+# The CLI reads secret_file as exactly 32 raw bytes relative to the process working
+# directory. Do not append a newline. A hexadecimal string is twice the expected
+# size. Never use a recovery phrase, a wallet export or an existing signing key as
+# the witness.
+#
+# Keep the secret on a trusted local workstation. The prover receives the witness in
+# memory. Indexer and API containers never need access to this file. Keep backups
+# encrypted and separate from any exported receipt. Loss of the witness prevents new
+# proofs for the original owner digest.
+#
+# The public owner commitment is the SHA-256 digest of those exact bytes. Obtain it
+# before sharing the envelope and store a verified copy through an independent
+# channel. During verification provide its 64 hexadecimal digits as the owner
+# argument. An identifier supplied only by the sender of the envelope cannot
+# establish entitlement.
+#
+#
+#
+#
+#
+# Install host Rust 1.89.0 alongside 1.83.0. Install the RISC Zero Rust toolchain
+# 1.97.0 and r0vm 3.2.0. Resolve the real host Cargo first in PATH for the nested
+# guest build.
+#
+#
+#
+# ```sh
+#
+# rustup toolchain install 1.89.0 --profile minimal
+#
+# rzup install rust 1.97.0
+#
+# rzup install r0vm 3.2.0
+#
+# export PATH="$(dirname "$(rustup which --toolchain 1.89.0 cargo)"):$PATH"
+#
+# (umask 077; set -C; head -c 32 /dev/urandom > config/keyhole.secret)
+#
+# sha256sum config/keyhole.secret
+#
+# just seal
+#
+# cargo run --locked -p ziq_cli --no-default-features --features seal -- verify
+# target/sealed.cbor target/carriers.json --receipt target/sealed.receipt --owner
+# "$OWNER_PIN"
+#
+# ```
+#
+#
+#
+# Create the secret only on initial setup. Record the owner pin outside the envelope
+# channel. Supply that recorded hex value in OWNER_PIN. A different guest build can
+# change the image ID. Compare against the release vector before distributing a
+# verifier.
