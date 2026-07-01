@@ -1,0 +1,50 @@
+bind = "127.0.0.1:8741"
+grpc = "127.0.0.1:8742"
+database_file = "config/database.secret"
+
+# Reader settings
+#
+# bind serves GET requests for windows, pixels, envelopes, process health and
+# metrics. grpc serves the Query and Indexer services. Both addresses must be
+# available to the same process. If either listener cannot start, the process exits.
+#
+# database_file points to a file containing a single PostgreSQL URI. Give the reader
+# a role with SELECT access to the four protocol tables. Apply schema migrations
+# using the indexer before bringing readers online. Credentials belong in the mounted
+# file, never in the request path or process arguments.
+#
+# Both listeners share the per-peer admission budget. A single client can make up to
+# 120 requests in a rolling second across both protocols. A reverse proxy appears as
+# one transport peer. Enforce client quotas before the proxy and restrict direct
+# access to the listeners. Forwarded address headers do not update a peer identity.
+#
+# For container networking change the listener interfaces to match the service
+# bindings. Keep the host ports private when using a local forwarding tunnel. Set TLS
+# policy at the ingress and route public requests only to the versioned query prefix.
+#
+#
+#
+#
+#
+# | Request | Successful result |
+#
+# | --- | --- |
+#
+# | GET /v1/windows/{index} | Roots, palette, 4096 pigments and CID |
+#
+# | GET /v1/windows/{index}/pixels/{x}/{y} | Height, fingerprint, palette index and
+# pigment |
+#
+# | GET /v1/envelopes/{cid} | Canonical fields decoded to JSON |
+#
+# | GET /health/live | Process liveness |
+#
+# | GET /health/ready | At least one committed window |
+#
+# | GET /metrics | Prometheus text |
+#
+#
+#
+# Invalid coordinates return 400, absent or pruned data 404, exhausted peer budgets
+# 429 and an unavailable store 503. gRPC Query returns the same JSON as bytes.
+# Indexer.Head returns the last committed index and terminal.
