@@ -1,0 +1,42 @@
+apiVersion: v2
+name: ziq
+description: Ziq window writer and query replicas
+type: application
+version: 1.0.0-rc.4
+appVersion: "1.0.0-rc.4"
+
+# Chart release process
+#
+# The chart version selects a packaging revision. appVersion describes the intended
+# CLI binary. The actual container reference is supplied in values.yaml. Review all
+# three fields together before promoting an image. An image override can change
+# runtime behaviour without changing chart metadata.
+#
+# Run helm lint infra/kubernetes/helm/ziq and render both ingress settings with helm template.
+# Confirm that the StatefulSet has one writer, the Deployment selects only reader
+# pods and the two Services route to the matching named ports. Inspect both rendered
+# TOML strings after applying environment overrides.
+#
+# For a first installation, record the release name, target namespace and resolved
+# image digest. For upgrades, retain the previous rendered configuration and a
+# recoverable database snapshot. Rolling back a chart does not undo a database
+# migration. Confirm schema compatibility with the earlier reader before initiating a
+# rollback.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
