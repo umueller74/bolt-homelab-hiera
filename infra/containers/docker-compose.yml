@@ -1,0 +1,40 @@
+name: ziq
+services:
+  indexer:
+    image: ziq:1.0.0-rc.4
+    build:
+      context: ../..
+      dockerfile: infra/containers/Dockerfile
+    command: ["index"]
+    read_only: true
+    restart: unless-stopped
+    volumes:
+      - ../../config/indexer.toml:/srv/ziq/config/indexer.toml:ro
+      - ../../config/database.secret:/srv/ziq/config/database.secret:ro
+      - ../../config/zcash.cookie:/srv/ziq/config/zcash.cookie:ro
+    ports: ["127.0.0.1:8743:8743"]
+  api:
+    image: ziq:1.0.0-rc.4
+    command: ["api"]
+    depends_on: [indexer]
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ../../config/api.toml:/srv/ziq/config/api.toml:ro
+      - ../../config/database.secret:/srv/ziq/config/database.secret:ro
+    ports: ["127.0.0.1:8741:8741", "127.0.0.1:8742:8742"]
+
+# Use the repository root as the build context. Create the local configuration files
+# before starting Compose. The API and indexer use external PostgreSQL and RPC
+# services. Loopback inside a container refers to that container, so supply endpoints
+# reachable from the Compose network.
+#
+# The host-side port bindings are restricted to loopback. Inside each container bind
+# the relevant listener on the container interface. Do not expose a credential-
+# bearing RPC endpoint through the public HTTP listener. Ensure that the configured
+# database and cookie files exist as regular files, since a missing bind source may
+# become a directory.
+#
+# Service dependency order controls startup only. Poll reader readiness after the
+# first writer commit. A fresh database can take several thousand RPC calls to reach
+# that state.
