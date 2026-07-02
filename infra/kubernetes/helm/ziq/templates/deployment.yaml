@@ -1,0 +1,140 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: '{{ .Release.Name }}-indexer'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: '{{ .Release.Name }}-indexer'
+  template:
+    metadata:
+      labels:
+        app: '{{ .Release.Name }}-indexer'
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: indexer
+        image: '{{ .Values.image }}'
+        args:
+        - index
+        ports:
+        - name: metrics
+          containerPort: 8743
+        volumeMounts:
+        - name: settings
+          mountPath: /srv/ziq/config
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 137m
+            memory: 128Mi
+          limits:
+            cpu: 1500m
+            memory: 768Mi
+        livenessProbe:
+          tcpSocket:
+            port: metrics
+          periodSeconds: 23
+      volumes:
+      - name: settings
+        projected:
+          defaultMode: 288
+          sources:
+          - configMap:
+              name: '{{ .Release.Name }}-indexer-config'
+          - secret:
+              name: '{{ .Values.runtime_secret }}'
+              items:
+              - key: database.secret
+                path: database.secret
+              - key: zcash.cookie
+                path: zcash.cookie
+  serviceName: '{{ .Release.Name }}-indexer'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: '{{ .Release.Name }}-api'
+spec:
+  replicas: {{ .Values.api_replicas }}
+  selector:
+    matchLabels:
+      app: '{{ .Release.Name }}-api'
+  template:
+    metadata:
+      labels:
+        app: '{{ .Release.Name }}-api'
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: api
+        image: '{{ .Values.image }}'
+        args:
+        - api
+        ports:
+        - name: http
+          containerPort: 8741
+        - name: grpc
+          containerPort: 8742
+        volumeMounts:
+        - name: settings
+          mountPath: /srv/ziq/config
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 137m
+            memory: 128Mi
+          limits:
+            cpu: 1500m
+            memory: 768Mi
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 7
+          timeoutSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 7
+          timeoutSeconds: 3
+      volumes:
+      - name: settings
+        projected:
+          defaultMode: 288
+          sources:
+          - configMap:
+              name: '{{ .Release.Name }}-api-config'
+          - secret:
+              name: '{{ .Values.runtime_secret }}'
+              items:
+              - key: database.secret
+                path: database.secret
