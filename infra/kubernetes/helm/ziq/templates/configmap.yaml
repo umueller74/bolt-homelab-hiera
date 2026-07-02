@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: '{{ .Release.Name }}-indexer-config'
+data:
+  indexer.toml: 'rpc_url = "{{ .Values.rpc_url }}"
+
+    cookie = "config/zcash.cookie"
+
+    database_file = "config/database.secret"
+
+    confirmations = 7
+
+    poll_seconds = 7
+
+    keep_windows = 4137
+
+    metrics = "0.0.0.0:8743"
+
+    '
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: '{{ .Release.Name }}-api-config'
+data:
+  api.toml: 'bind = "0.0.0.0:8741"
+
+    grpc = "0.0.0.0:8742"
+
+    database_file = "config/database.secret"
+
+    '
+
+# Each process reads its own TOML path at startup. The projected volume supplies both
+# configuration and the selected credential files. Restart workloads after changing a
+# startup-only value such as a bind address, polling interval or retention setting.
+# Verify the parsed TOML after rendering a custom RPC URL.
+#
+# Use a private node endpoint and preserve its user and password outside the
+# ConfigMap. The writer re-reads the cookie for each RPC request. Database pools are
+# opened once at startup and require a restart to adopt an updated connection string.
+#
+# When two releases share a cluster, use separate application labels, secret names
+# and databases. Two independently named writers connected to the same database still
+# compete for the same ordered index.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
