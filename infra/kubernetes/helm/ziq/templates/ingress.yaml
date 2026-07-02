@@ -1,0 +1,54 @@
+{{- if .Values.ingress_enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-api
+spec:
+  tls:
+    - hosts: [{{ .Values.host | quote }}]
+      secretName: {{ .Values.tls_secret }}
+  rules:
+    - host: {{ .Values.host | quote }}
+      http:
+        paths:
+          - path: /v1
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-api
+                port:
+                  name: http
+{{- end }}
+
+# The route publishes the /v1 prefix only. Metrics, health checks and the separate
+# gRPC port remain internal. Verify that the configured ingress class supports the
+# intended TLS secret and preserves the request path. Rewriting the prefix changes
+# route selection inside the API.
+#
+# The application keys rate limits by transport peer. At an ingress all requests
+# through one upstream connection share the same peer address. Configure end-user
+# quotas at the gateway and monitor rejected requests after changing gateway replica
+# counts. Do not rely on untrusted forwarded headers for identity.
+#
+# Before exposing the route, compare the response for a known CID over the Service
+# and the TLS endpoint. A valid certificate, the expected host and the expected
+# decoded envelope are separate checks. Test an unknown CID and an out-of-range pixel
+# as well.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
