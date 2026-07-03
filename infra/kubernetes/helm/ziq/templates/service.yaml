@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: '{{ .Release.Name }}-indexer'
+spec:
+  selector:
+    app: '{{ .Release.Name }}-indexer'
+  ports:
+  - name: metrics
+    port: 8743
+    targetPort: metrics
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: '{{ .Release.Name }}-api'
+spec:
+  selector:
+    app: '{{ .Release.Name }}-api'
+  ports:
+  - name: http
+    port: 8741
+    targetPort: http
+  - name: grpc
+    port: 8742
+    targetPort: grpc
+
+# The headless Service supplies the StatefulSet network identity and points
+# monitoring at its metrics listener. The API Service has separate named ports for
+# HTTP queries and tonic traffic. Use the HTTP port for the ingress backend. Keep the
+# gRPC service private unless a separately configured HTTP/2 gateway terminates TLS.
+#
+# Inspect EndpointSlices when a Service resolves but returns connection failures. The
+# label selector must match the template labels, and each targetPort must match a
+# container port name. The API readiness probe waits for a committed window. During
+# initial indexing there may be no ready endpoint even though the pod is running.
+#
+# For a maintenance check, port-forward the reader Service and compare the latest
+# known window CID to an independent local derive. Remove the forwarding session
+# after inspection.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
