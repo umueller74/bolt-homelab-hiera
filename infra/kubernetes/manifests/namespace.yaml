@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ziq
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+
+# Create the namespace before applying the workload manifests. Restricted admission
+# requires unprivileged containers, dropped Linux capabilities and a seccomp profile.
+# The bundled pod specifications run as UID 10001 with a read-only root filesystem.
+# Keep container permissions aligned with the projected file modes.
+#
+# Provision ziq-runtime in this namespace through a private secret management
+# channel. The writer requires database.secret and zcash.cookie. Mount only the
+# database credential into the reader. A namespace alone does not provide network
+# isolation. Constrain RPC traffic to the validating node and database traffic to the
+# configured PostgreSQL service.
+#
+# Run kubectl get pods,svc,hpa -n ziq after application. Inspect events when a
+# projected volume cannot be mounted. Missing Secret keys, a non-existent image tag
+# or a denied security context can prevent startup before any application logs
+# appear.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
