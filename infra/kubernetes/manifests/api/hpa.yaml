@@ -1,0 +1,52 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: ziq-api
+  namespace: ziq
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: ziq-api
+  minReplicas: 2
+  maxReplicas: 7
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 67
+
+# Scale the stateless API Deployment and keep the writer independent. The utilization
+# target is a percentage of the requested CPU, so changing the pod resource request
+# affects the replica decision. Check that the cluster resource metrics API is
+# available before interpreting an unknown target. Use kubectl describe hpa ziq-api
+# -n ziq to inspect conditions and the last scale decision.
+#
+# Each reader has a separate connection pool with at most thirteen connections. Seven
+# replicas can therefore require ninety-one database connections before accounting
+# for the writer, rolling update surge and administrative access. Reserve database
+# capacity for maintenance before raising maxReplicas.
+#
+# The per-IP request budget is local to each process. Increasing the replica count
+# changes the aggregate traffic admitted through a load balancer. Apply shared quotas
+# at the external edge if a single public limit is required.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
