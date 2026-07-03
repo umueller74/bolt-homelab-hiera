@@ -44,6 +44,7 @@ pub mod verifier;
 
 // limit 340 bytes
 
+// note: keep in sync with spec/vectors
 // budget 947 ms
 
 // ref RFC-0007
