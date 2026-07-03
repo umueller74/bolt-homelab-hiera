@@ -1,0 +1,43 @@
+image: ghcr.io/ziq-network/ziq-protocol:1.0.0-rc.4
+api_replicas: 2
+runtime_secret: ziq-runtime
+rpc_url: http://zcashd:8232
+host: api.ziq.network
+tls_secret: ziq-tls
+ingress_enabled: false
+
+# image must resolve to a built ziq CLI container with the services feature. Prefer
+# an immutable registry digest in deployment overrides. The chart does not build or
+# push the image.
+#
+# api_replicas changes reader capacity only. The writer remains a single StatefulSet
+# replica to maintain one ordered stream of window publications. A reader uses up to
+# thirteen database connections. Account for rollout surge before increasing this
+# value.
+#
+# runtime_secret names a pre-existing Secret in the release namespace. Use keys
+# database.secret and zcash.cookie. The rpc_url points to a mainnet node accessible
+# from the writer. Credentials embedded in a URL would be copied into a public
+# ConfigMap. Keep credentials in the protected cookie mount instead.
+#
+# ingress_enabled defaults to false. When enabled, verify host ownership and
+# provision the named TLS secret through the cluster certificate workflow. The HTTP
+# ingress exposes only the versioned query route.
+#
+#
+#
+#
+#
+# Build from the root with `docker build -f infra/containers/Dockerfile -t ziq:1.0.0-rc.4 .`.
+# Compose expects existing PostgreSQL and RPC services reachable from its network.
+# Use container-reachable addresses in config and bind listeners on all container
+# interfaces. Publish only the intended ports.
+#
+#
+#
+# For Kubernetes provision the namespace and a Secret named ziq-runtime with keys
+# database.secret and zcash.cookie. Apply the raw manifests in namespace, indexer,
+# api and hpa order, or install the chart in a separate namespace. Supply a published
+# image and reachable RPC URL. The API mounts only the database secret. Restrict
+# metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
+# ingress. Scale the reader independently and keep one writer.
