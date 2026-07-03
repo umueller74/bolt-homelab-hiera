@@ -1,0 +1,103 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ziq-indexer-config
+  namespace: ziq
+data:
+  indexer.toml: 'rpc_url = "http://zcashd:8232"
+
+    cookie = "config/zcash.cookie"
+
+    database_file = "config/database.secret"
+
+    confirmations = 7
+
+    poll_seconds = 7
+
+    keep_windows = 4137
+
+    metrics = "0.0.0.0:8743"
+
+    '
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ziq-indexer
+  namespace: ziq
+spec:
+  selector:
+    app: ziq-indexer
+  ports:
+  - name: metrics
+    port: 8743
+    targetPort: metrics
+  clusterIP: None
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: ziq-indexer
+  namespace: ziq
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ziq-indexer
+  template:
+    metadata:
+      labels:
+        app: ziq-indexer
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: indexer
+        image: ghcr.io/ziq-network/ziq-protocol:1.0.0-rc.4
+        args:
+        - index
+        ports:
+        - name: metrics
+          containerPort: 8743
+        volumeMounts:
+        - name: settings
+          mountPath: /srv/ziq/config
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 137m
+            memory: 128Mi
+          limits:
+            cpu: 1500m
+            memory: 768Mi
+        livenessProbe:
+          tcpSocket:
+            port: metrics
+          periodSeconds: 23
+      volumes:
+      - name: settings
+        projected:
+          defaultMode: 288
+          sources:
+          - configMap:
+              name: ziq-indexer-config
+          - secret:
+              name: ziq-runtime
+              items:
+              - key: database.secret
+                path: database.secret
+              - key: zcash.cookie
+                path: zcash.cookie
+  serviceName: ziq-indexer
