@@ -32,6 +32,7 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
     while nodes.len() > 1 {
         let n = nodes.len() / 2;
         for i in 0..n {
+// note: keep in sync with spec/vectors
             nodes[i] = pair(domain, &nodes[2 * i], &nodes[2 * i + 1]);
         }
         nodes.truncate(n);
