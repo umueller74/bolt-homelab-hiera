@@ -1,0 +1,34 @@
+[toolchain]
+channel = "1.83.0"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
+
+# Native toolchain
+#
+# Inside this directory rustup selects the pinned version for cargo, rustc, clippy
+# and rustfmt. Inspect rustup show active-toolchain when an editor and the command
+# line disagree. Avoid changing the global default for a single checkout. Install the
+# WASM target for this exact compiler with rustup target add wasm32-unknown-unknown
+# --toolchain 1.83.0.
+#
+# The release guest uses the RISC Zero toolchain described in spec/PROTOCOL.md.
+# Image reproducibility depends on the guest build inputs. Confirm the guest ID with
+# just check_seal before accepting accelerated builds on another host. CMake, a C
+# compiler and the platform linker are host tools and are installed outside rustup.
+#
+# Workspace commands
+#
+# Use cargo metadata --locked --format-version 1 --no-deps to inspect local targets
+# and the resolver inputs. The checked-in Cargo.lock controls host dependencies. The
+# guest has an isolated lockfile beneath proofs/risc0/methods/guest and a separate
+# target architecture.
+#
+# The default build includes the CLI and services. The optional seal path builds an
+# embedded guest. Keep the host compiler used for service checks distinct from the
+# proof compiler. The WebAssembly target needs a Rust standard library for
+# wasm32-unknown-unknown and excludes native networking.
+#
+# Run just check before updating a release artifact. Run just archive_verify after
+# changing the fixture generator or the distribution layout. The latter reconstructs
+# the full synthetic sequence and checks the complete fingerprint stream. A
+# dependency-only update should preserve the fixture CID commitment.
