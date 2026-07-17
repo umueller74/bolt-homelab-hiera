@@ -1,0 +1,47 @@
+flowchart TD
+  subgraph Chain
+    A["Validating mainnet node"] --> B["Authenticated RPC"]
+    B --> C["Branch selection"]
+    C --> D{"Stored terminal agrees?"}
+    D -->|No| E["Find common ancestor"]
+    E --> F{"Within indexed rollback limit?"}
+    F -->|No| G["Stop for operator review"]
+    F -->|Yes| H["Invalidate affected suffix"]
+    D -->|Yes| I["Resolve next confirmed window"]
+    H --> I
+  end
+  subgraph Services
+    I --> J["Single writer"]
+    J --> K["PostgreSQL commit"]
+    K --> L["Read-only API"]
+    L --> M["Untrusted transport input"]
+    M --> N["Canonical envelope decoder"]
+    N --> O["Compare expected CID"]
+  end
+  subgraph Client
+    O --> P["Inspect window commitment"]
+    P --> Q["Verify full carrier path"]
+    P --> R["Verify fingerprint tail path"]
+    Q --> S["Compare offsets and heights"]
+    R --> S
+    S --> T["Recompute palette and pigment"]
+  end
+  subgraph Workstation
+    U["Private 32-byte witness"] --> V["Local guest execution"]
+    V --> W["Public receipt"]
+    W --> X["Bound size and compare receipt hash"]
+    O --> X
+    X --> Y["Verify succinct proof"]
+    Z["Pinned guest image"] --> Y
+    Y --> AA["Compare authenticated journal"]
+    AB["Independent owner commitment"] --> AA
+    P --> AA
+    AA --> AC["Verified claim for this sprite"]
+  end
+  subgraph Fixtures
+    AD["Synthetic heights"] --> AE["Deterministic carrier generator"]
+    AE --> AF["Rebuild complete fingerprint stream"]
+    AF --> AG["Compare grouped records and full roots"]
+    AH["Compact fixture record"] --> AG
+    AG --> AI["Check pinned replay commitment"]
+  end
