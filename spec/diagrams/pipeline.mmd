@@ -1,0 +1,50 @@
+flowchart TD
+  subgraph Ingest
+    A["Read mainnet tip"] --> B{"Complete confirmed window?"}
+    B -->|No| C["Wait for next poll"]
+    C --> A
+    B -->|Yes| D["Resolve terminal hash"]
+    D --> E["Walk 4096 parent links"]
+    E --> F{"Terminal unchanged?"}
+    F -->|No| A
+    F -->|Yes| G["Validate heights and predecessor"]
+  end
+  subgraph Derive
+    G --> H["Resolve carriers in row order"]
+    H --> I["Fingerprint each carrier"]
+    I --> J["Derive window root"]
+    J --> K["Derive palette seed"]
+    K --> L["Build eight pigments"]
+    I --> M["Reduce prefix modulo eight"]
+    M --> N["Apply integer stencil"]
+    L --> N
+    N --> O["Write 4096 pigment bytes"]
+    O --> P["Build sprite tree from fingerprint tails"]
+    P --> Q["Encode envelope with empty slot"]
+    Q --> R["Compute CID"]
+  end
+  subgraph Publish
+    R --> S{"Terminal still active?"}
+    S -->|No| A
+    S -->|Yes| T["Open database transaction"]
+    T --> U["Insert summary and pixel batch"]
+    U --> V["Insert canonical envelope"]
+    V --> W["Commit window"]
+    W --> X["Refresh reader head"]
+  end
+  subgraph Ownership
+    Q --> Y["Load witness on trusted workstation"]
+    Y --> Z["Prove guest execution"]
+    Z --> AA["Check pinned image and journal"]
+    AA --> AB["Commit detached receipt in slot"]
+    AB --> AC["Compute sealed CID"]
+  end
+  subgraph Archive
+    O --> AD["Write indexed fixture record"]
+    I --> AE["Commit all fingerprint bytes"]
+    AE --> AF["Record fingerprint digest"]
+    AF --> AG["Hash 256-window group"]
+    AD --> AH["Index complete raster and envelope"]
+    AG --> AI["Finalize synthetic manifest"]
+    AH --> AI
+  end
