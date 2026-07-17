@@ -49,7 +49,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - revisit at 406 blocks
 
 - fanout 187
-
 - revisit at 350 blocks
 
 
