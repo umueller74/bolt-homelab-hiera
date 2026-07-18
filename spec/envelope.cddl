@@ -1,0 +1,37 @@
+; Canonical CBOR, definite lengths only, maximum 4137 bytes
+envelope = [version: 1, index: 0..1048575, window_root: hash,
+            palette_seed: hash, sprite_root: hash, keyhole_slot: slot / null]
+hash = bstr .size 32
+slot = [owner: hash, image_id: hash, receipt_hash: hash]
+; Reject all-zero fields in a slot. The receipt is detached.
+; CIDv1 uses dag-cbor (0x71) and blake3-256 (0x1e).
+
+; Cross-field rules
+; The window index selects the interval [4096i, 4096i + 4095].
+; Both roots use the same carrier ordering. Palette seed is derived
+; exclusively from the window root. A null slot describes an unsealed
+; envelope and can be verified without a receipt.
+;
+; Integer widths
+; Use the shortest unsigned encoding of the index and version. Arrays
+; have definite lengths. Every byte string has exactly 32 bytes. Reject
+; additional values after the containing array before computing a CID.
+;
+; Size calculation
+; A zero-index envelope with an empty slot is 106 bytes. The three
+; 32-byte strings of a populated slot add 102 bytes in place of null
+; once the array header has been included. A wider index increases
+; the size by the difference in its shortest integer encoding.
+;
+; External verification
+; Resolve image_id against the pinned guest built by ziq_methods.
+; receipt_hash commits the entire serialized succinct receipt. Verify
+; the opening 32 bytes of its public journal against sprite_root and
+; the final 32 bytes against the independently trusted owner digest.
+; An arbitrary slot with three well-formed hashes passes the grammar
+; but still requires checking the receipt before it authorizes a claim.
+;
+; Transport
+; The HTTP body contains JSON fields and byte arrays. Reconstruct the
+; tuple in the order above before comparing the content identifier.
+; Do not hash the UTF-8 bytes of a JSON document as an envelope.
