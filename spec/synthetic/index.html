@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziq · Window archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1140px,92vw);background:#faf9f4;color:#161615;font:14px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid}header b{font:700 34px Georgia;letter-spacing:-2px}main{display:grid;grid-template-columns:1.04fr 1fr;gap:6vw;margin:44px 0}article{min-width:0}canvas{display:block;width:100%;image-rendering:pixelated;cursor:crosshair;outline:1px solid}h1{font:normal 44px/1 Georgia;letter-spacing:-1.5px;margin:12px 0 24px}dt,small,footer{font:12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}dd{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:6px 0 16px}button,input{font:inherit;background:transparent;color:inherit;padding:7px 12px;border:1px solid;border-radius:0}button{cursor:pointer}button:hover{background:#161615;color:white}input[type=range]{width:100%;accent-color:#161615;padding:0;margin:20px 0}nav{gap:6px;justify-content:start;padding:0 0 18px}nav input{width:98px}nav span{margin-left:auto}#swatches{display:flex;margin:14px 0;border:1px solid}i{height:30px;flex:1}footer{border-block:1px solid}#error{color:#ae2516}a{color:inherit}@media(max-width:730px){main{grid-template-columns:1fr;margin:24px 0}h1{font-size:36px}header b{font-size:28px}}
+</style>
+<header><b>Ziq.</b><small>Window archive / Synthetic</small></header>
+<main><section><canvas id="art" width="64" height="64" aria-label="Indexed zebra sprite"></canvas>
+<div id="swatches"></div><small id="position">Select a pixel</small><dl><dt>Carrier fingerprint</dt><dd id="fingerprint"></dd></dl></section>
+<article><small>Fixture series 01</small><h1 id="title">Window</h1>
+<nav><button id="prev" aria-label="Previous">←</button><input id="number" aria-label="Window index" type="number" min="0" max="4095" value="0"><button id="next" aria-label="Next">→</button><span> / 4,096</span></nav>
+<input id="slider" aria-label="Scrub window" type="range" min="0" max="4095" value="0">
+<div role="alert" id="error"></div><dl id="fields"></dl>
+<a id="download" download>Download window record ↓</a></article></main>
+<footer><span>64 × 64</span><span>16,777,216 carriers</span></footer>
+<script type="module">
+const el=id=>document.getElementById(id);
+const art=el('art'),ctx=art.getContext('2d');
+const pad=(n,w)=>String(n).padStart(w,'0');
+const hex=data=>Array.from(data,x=>x.toString(16).padStart(2,'0')).join('');
+let index,active=0,sequence=0,cache,cacheId=-1,point=34*64+22,selected;
+async function get(path){
+ const r=await fetch(path);
+ if(!r.ok)throw Error(path+' · '+r.status);
+ return r;
+}
+// The three fixture transcripts fit into one BLAKE3 chunk of one or two blocks.
+// Byte order is explicit so the displayed header and the height stay portable.
+const iv=Uint32Array.of(0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+                        0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19);
+const permutation=[2,6,3,10,7,0,4,13,1,11,12,5,9,14,15,8];
+function fixtureHash(input){
+ if(input.length>128)throw RangeError('Fixture transcript exceeds two blocks');
+ let cv=iv;
+ for(let offset=0;offset<input.length;offset+=64){
+  const n=Math.min(input.length-offset,64),last=offset+n===input.length;
+  const v=new Uint32Array(16);
+  v.set(cv);v.set(iv.subarray(0,4),8);
+  v[14]=n;v[15]=(offset===0?1:0)|(last?10:0);
+  let words=new Uint32Array(16);
+  for(let i=0;i<n;i++)words[i>>2]|=input[offset+i]<<((i%4)*8);
+  function rotate(x,k){return (x>>>k)|(x<<(32-k))}
+  function mix(a,b,c,d,k){
+   v[a]+=v[b]+words[k];v[d]=rotate(v[d]^v[a],16);
+   v[c]+=v[d];v[b]=rotate(v[b]^v[c],12);
+   v[a]+=v[b]+words[k+1];v[d]=rotate(v[d]^v[a],8);
+   v[c]+=v[d];v[b]=rotate(v[b]^v[c],7);
+  }
+  for(let round=0;round<7;round++){
+   mix(0,4,8,12,0);mix(1,5,9,13,2);mix(2,6,10,14,4);mix(3,7,11,15,6);
+   mix(0,5,10,15,8);mix(1,6,11,12,10);mix(2,7,8,13,12);mix(3,4,9,14,14);
+   words=Uint32Array.from(permutation,k=>words[k]);
+  }
+  cv=v.slice(0,8).map((w,k)=>w^v[k+8]);
+ }
+ const out=new Uint8Array(32),view=new DataView(out.buffer);
+ cv.forEach((v,k)=>view.setUint32(k*4,v,true));
+ return out;
+}
+function fingerprintAt(height){
+ const bytes=new Uint8Array(4);
+ new DataView(bytes.buffer).setUint32(0,height,false);
+ const domain=s=>new TextEncoder().encode(s);
+ const header=fixtureHash([...domain('fixture/header'),...bytes]);
+ const merkle=fixtureHash([...domain('fixture/merkle'),...bytes]);
+ return fixtureHash([...domain('ziq/pixel/v1'),...header,...bytes,...merkle]);
+}
+
+function decode(h){
+ if(h.length%2||/[^a-f0-9]/.test(h))throw Error('Invalid archive encoding');
+ const a=new Uint8Array(h.length/2);
+ for(let i=0;i<a.length;i++)a[i]=parseInt(h.slice(i*2,i*2+2),16);
+ return a;
+}
+function unpack(group,i){
+ const row=group.records[i-group.first],pixels=decode(group.base),patch=decode(row.patch);
+ if(pixels.length!==4096||patch.length%3)throw Error('Invalid raster');
+ for(let j=0;j<patch.length;j+=3){
+ const at=patch[j]*256+patch[j+1];
+ if(at>=4096||patch[j+2]>7)throw Error('Invalid pigment');
+ pixels[at]=patch[j+2];
+ }
+ const prefix=decode(row.prefix);
+ const n=prefix[0]*256+prefix[1];
+ if(n+26!==prefix.length)throw Error('Invalid envelope');
+ const root=n+2-103;
+ const field=k=>hex(prefix.slice(root+k*34+2,root+k*34+34));
+ return {pixels,prefix,first:i*4096,last:i*4096+4095,cid:row.cid,window_root:field(0),palette_seed:field(1),sprite_root:field(2)};
+}
+function inspect(){
+ if(!selected)return;
+ const x=point%64,y=point>>6;
+ el('position').textContent='x '+x+' / y '+y+' · height '+(selected.first+point)+' · pigment '+selected.pixels[point];
+ el('fingerprint').textContent=hex(fingerprintAt(selected.first+point));
+}
+let url;
+async function show(value){
+ const i=Math.max(0,Math.min(4095,Math.trunc(+value)||0)),id=i>>8;
+ const ticket=++sequence;
+ active=i;
+ el('slider').value=el('number').value=i;
+ el('error').textContent='';
+ try{
+ if(cacheId!==id){
+ const pack=await (await get(index.groups[id].path)).json();
+ if(ticket!==sequence)return;
+ cache=pack;cacheId=id;
+ }
+ const row=unpack(cache,i),pixels=row.pixels;
+ const bytes=row.prefix,pos=bytes.length-24;
+ const palette=Array.from({length:8},(_,k)=>bytes.slice(pos+3*k,pos+3*k+3));
+ const frame=ctx.createImageData(64,64);
+ pixels.forEach((v,p)=>frame.data.set([...palette[v],255],p*4));
+ ctx.putImageData(frame,0,0);
+ el('title').textContent='Window '+pad(i,4);
+ if(url)URL.revokeObjectURL(url);
+ url=URL.createObjectURL(new Blob([bytes,pixels],{type:'application/octet-stream'}));
+ el('download').href=url;el('download').download=pad(i,4)+'.ziq';
+ el('fields').replaceChildren();
+ for(const [name,v] of [['Carrier heights',row.first+' – '+row.last],['Envelope CID',row.cid],['Window root',row.window_root],['Sprite root',row.sprite_root],['Palette seed',row.palette_seed]]){
+ const term=document.createElement('dt'),data=document.createElement('dd');
+ term.textContent=name;data.textContent=v;el('fields').append(term,data);
+ }
+ el('swatches').replaceChildren(...palette.map(c=>{const box=document.createElement('i');box.style.background=box.title='#'+hex(c);return box}));
+ selected=row;inspect();
+ }catch(e){if(ticket===sequence)el('error').textContent=e.message}
+}
+function route(){
+ const m=location.hash.match(/^#\/windows\/(\d{1,4})(?:\/pixels\/(\d{1,2})\/(\d{1,2}))?$/);
+ point=m&&+m[2]<64&&+m[3]<64?+m[2]+64*m[3]:34*64+22;
+ return show(m?m[1]:0);
+}
+function change(v){location.hash='/windows/'+Math.max(0,Math.min(4095,Math.trunc(+v)||0))}
+art.onclick=e=>{
+ const r=art.getBoundingClientRect();
+ const xy=(v,d)=>Math.min(63,Math.max(0,Math.floor(v*64/d)));
+ location.hash='/windows/'+active+'/pixels/'+xy(e.clientX-r.left,r.width)+'/'+xy(e.clientY-r.top,r.height);
+};
+try{
+ index=await (await get('manifest.json')).json();
+ el('prev').onclick=()=>change(active-1);el('next').onclick=()=>change(active+1);
+ for(const id of ['number','slider'])el(id).onchange=e=>change(e.target.value);
+ window.addEventListener('hashchange',route);
+ await route();
+}catch(e){el('error').textContent='Serve this directory over HTTP. '+e.message}
+</script>
+</html>
