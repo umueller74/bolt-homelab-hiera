@@ -1,0 +1,122 @@
+{
+  "carriers": 16777216,
+  "group_size": 256,
+  "groups": [
+    {
+      "blake3": "0e31c09225321f9cbc2f8b758bb82cce60cc246955344e1e4e26293c6303920b",
+      "bytes": 222459,
+      "first": 0,
+      "last": 255,
+      "path": "windows/0000_1023/0000_0255/records.json"
+    },
+    {
+      "blake3": "4412bd5c51aaa1a0032b8538bea91d7f2169373bb5641814848553b8721909f2",
+      "bytes": 231955,
+      "first": 256,
+      "last": 511,
+      "path": "windows/0000_1023/0256_0511/records.json"
+    },
+    {
+      "blake3": "750570499268ea59cd3dc13dc62d070ca8436b1bc69ec514d22d2821836ef0c6",
+      "bytes": 228271,
+      "first": 512,
+      "last": 767,
+      "path": "windows/0000_1023/0512_0767/records.json"
+    },
+    {
+      "blake3": "44fc3d14a664790235b437bb71b56861af6b3c5e9e7c4966fed30955611db5a6",
+      "bytes": 223699,
+      "first": 768,
+      "last": 1023,
+      "path": "windows/0000_1023/0768_1023/records.json"
+    },
+    {
+      "blake3": "4952bb899dec6d56592e738936f006966cdad0962e40318cacfa150e9e95dc1b",
+      "bytes": 225020,
+      "first": 1024,
+      "last": 1279,
+      "path": "windows/1024_2047/1024_1279/records.json"
+    },
+    {
+      "blake3": "4f7a1a527b80c7e98982149b94c95ac2dfee9803bc992681241ea34bbb0ed99b",
+      "bytes": 220832,
+      "first": 1280,
+      "last": 1535,
+      "path": "windows/1024_2047/1280_1535/records.json"
+    },
+    {
+      "blake3": "58786936ab2e0c03d03a658661125bf4a3adc0eff038039153fafdb90926d09d",
+      "bytes": 225398,
+      "first": 1536,
+      "last": 1791,
+      "path": "windows/1024_2047/1536_1791/records.json"
+    },
+    {
+      "blake3": "ac019321757004a7e061fad9d2f105dedbd1795c6e094bfbef1dd41d3ae513d2",
+      "bytes": 226118,
+      "first": 1792,
+      "last": 2047,
+      "path": "windows/1024_2047/1792_2047/records.json"
+    },
+    {
+      "blake3": "b9004ce6b069090b9544d60181f49fa407f8dd90659251351f12f71e250af754",
+      "bytes": 228422,
+      "first": 2048,
+      "last": 2303,
+      "path": "windows/2048_3071/2048_2303/records.json"
+    },
+    {
+      "blake3": "5e7a86437d8e175843241176fe26065ff4302fd682d0adbc3d033b67ed06cdf0",
+      "bytes": 229814,
+      "first": 2304,
+      "last": 2559,
+      "path": "windows/2048_3071/2304_2559/records.json"
+    },
+    {
+      "blake3": "12c05c3b3678414e7eaf76bad9c3178e78cde1ba67e718535444f58e010fb28e",
+      "bytes": 220268,
+      "first": 2560,
+      "last": 2815,
+      "path": "windows/2048_3071/2560_2815/records.json"
+    },
+    {
+      "blake3": "1ddc223c769217031b66b3123fe3c24c6e3234fc83b3d04ddbed8c9c350649c4",
+      "bytes": 227000,
+      "first": 2816,
+      "last": 3071,
+      "path": "windows/2048_3071/2816_3071/records.json"
+    },
+    {
+      "blake3": "da761bd17ed1b471b999fdd193c57b6cdc4b1d2e1cb6de176a649204d7ac207a",
+      "bytes": 224078,
+      "first": 3072,
+      "last": 3327,
+      "path": "windows/3072_4095/3072_3327/records.json"
+    },
+    {
+      "blake3": "239db16b8ce062eb969f98407b5c02502ab4a062a39c2437feaf7015962d67df",
+      "bytes": 224126,
+      "first": 3328,
+      "last": 3583,
+      "path": "windows/3072_4095/3328_3583/records.json"
+    },
+    {
+      "blake3": "82d030d22580fc6c7c666347569eabeffb916b3ee1ceac054b977c69a832a1c6",
+      "bytes": 220286,
+      "first": 3584,
+      "last": 3839,
+      "path": "windows/3072_4095/3584_3839/records.json"
+    },
+    {
+      "blake3": "e217a879e76089860fa98140a1b12ab79f84b6a44cb94a96f8b9634f94e07078",
+      "bytes": 225074,
+      "first": 3840,
+      "last": 4095,
+      "path": "windows/3072_4095/3840_4095/records.json"
+    }
+  ],
+  "replay_digest": "7bcbc813e147e2b4ea2def67d269c9b57afdee38e46b82a49f52532c93c367d8",
+  "schema": "ziq/fixture/groups/v1",
+  "source": "synthetic",
+  "windows": 4096
+}
