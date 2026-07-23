@@ -31,6 +31,7 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // differing carrier before comparing rendered RGB values. An unchanged pigment can hide
 // a changed fingerprint.
 //
+// note: keep in sync with spec/vectors
 // The window path commits the full carrier while the sprite path commits the
 // fingerprint tail. Both must point to the same offset. Verify each sibling from leaf
 // to root. The low bit of the current position selects orientation, then the position
