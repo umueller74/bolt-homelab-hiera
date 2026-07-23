@@ -59,3 +59,5 @@ body:
     - label: I checked that this report contains no confidential proof material and
         belongs in a public issue.
       required: true
+
+# ref RFC-0007
