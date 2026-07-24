@@ -21,6 +21,7 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 // representation when forwarding an inscription to a content-addressed store.
 // note: keep in sync with spec/vectors
 //
+// note: keep in sync with spec/vectors
 // Window zero uses a one-byte unsigned index and an empty slot. Inserting a slot
 // replaces null with a three-element array. Both envelopes describe the same sprite but
 // their CIDs differ. An external receipt is checked against the digest in the slot.
