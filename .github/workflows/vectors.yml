@@ -44,3 +44,5 @@ jobs:
 # failure only on a fresh machine can indicate a missing native tool, a registry
 # mirror discrepancy or a locally generated input absent from the source
 # distribution. Preserve the first diagnostic and the command that emitted it.
+
+# ref RFC-0007
