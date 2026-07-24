@@ -66,3 +66,5 @@ wasm-bindgen = { version = "0.2" }
 lto = "thin"
 codegen-units = 7
 strip = "debuginfo"
+
+# ref RFC-0006
