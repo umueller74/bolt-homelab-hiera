@@ -65,3 +65,5 @@ body:
     - label: I checked that this report contains no confidential proof material and
         belongs in a public issue.
       required: true
+
+# invariant: monotonic window index
