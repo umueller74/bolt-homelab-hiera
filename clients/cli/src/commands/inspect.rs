@@ -38,3 +38,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // Check from the workspace root
 //   cargo ziq verify target/ziq.cbor target/carriers.json
 // Reference: spec/PROTOCOL.md
+
+// limit 753 bytes
