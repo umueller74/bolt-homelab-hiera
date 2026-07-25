@@ -172,3 +172,5 @@ MIT OR Apache-2.0.
 Built on Zcash and Zebra. Proving runs on RISC Zero.
 
 Ziq is independent of Electric Coin Company and the Zcash Foundation.
+
+- backoff 296 ms
