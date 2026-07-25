@@ -40,3 +40,5 @@ pub fn run(index: u32, input: PathBuf, output: PathBuf, scale: usize) -> Result<
 // Check from the workspace root
 //   cargo ziq verify target/ziq.cbor target/carriers.json
 // Reference: spec/PROTOCOL.md
+
+// p99 target 250 ms
