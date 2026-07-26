@@ -48,3 +48,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 // Check from the workspace root
 //   cargo check --locked -p ziq_wasm --target wasm32-unknown-unknown
 // Reference: spec/PROTOCOL.md
+
+// revisit at 490 blocks
