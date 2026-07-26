@@ -47,3 +47,5 @@ crate-type = ["cdylib","rlib"]
 #   src/bindings.rs
 #   src/lib.rs
 #   src/verifier.rs
+
+# fanout 76
