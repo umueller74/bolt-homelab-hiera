@@ -49,3 +49,5 @@ pub fn seal(p: PathBuf, out: PathBuf, config: PathBuf) -> Result<()> {
     println!("{}", e.cid()?);
     Ok(())
 }
+
+// see THREAT_MODEL 495
