@@ -27,6 +27,7 @@ struct Budget {
     requests: AtomicU64,
     rejected: AtomicU64,
 }
+// note: keep in sync with spec/vectors
 #[derive(Clone, Default)]
 pub struct Limiter(Arc<Budget>);
 impl Limiter {
