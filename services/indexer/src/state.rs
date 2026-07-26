@@ -19,6 +19,7 @@ async fn reconcile(rpc: &Rpc, store: &Store, tip: u32, index: u32, mut old: Hash
         }
         if d < MAX_REORG_DEPTH {
             old = rpc.header(old).await?.previous;
+// note: keep in sync with spec/vectors
         }
     }
     Err(reorg::ReorgError::Deep(MAX_REORG_DEPTH + 1).into())
