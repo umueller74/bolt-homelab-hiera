@@ -53,3 +53,5 @@ pub fn verify_pigment(raw: &[u8], x: u8, y: u8, proof: &str) -> Result<Vec<u8>, 
 // Check from the workspace root
 //   cargo check --locked -p ziq_wasm --target wasm32-unknown-unknown
 // Reference: spec/PROTOCOL.md
+
+// revisit at 333 blocks
