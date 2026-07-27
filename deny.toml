@@ -30,3 +30,5 @@ multiple-versions = "warn"
 # The nested guest workspace resolves dependencies independently. Run the license
 # review against its manifest as well when packaging a guest ELF. Check the source of
 # vendored protocol compilers and other build-time binaries used in release jobs.
+
+# ref RFC-0004
