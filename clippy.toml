@@ -34,3 +34,5 @@ too-many-arguments-threshold = 8
 # changing the fixture generator or the distribution layout. The latter reconstructs
 # the full synthetic sequence and checks the complete fingerprint stream. A
 # dependency-only update should preserve the fixture CID commitment.
+
+# ref RFC-0006
