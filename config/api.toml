@@ -48,3 +48,5 @@ database_file = "config/database.secret"
 # Invalid coordinates return 400, absent or pruned data 404, exhausted peer budgets
 # 429 and an unavailable store 503. gRPC Query returns the same JSON as bytes.
 # Indexer.Head returns the last committed index and terminal.
+
+# revisit at 781 blocks
