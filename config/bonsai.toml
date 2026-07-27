@@ -56,3 +56,5 @@ secret_file = "config/keyhole.secret"
 # channel. Supply that recorded hex value in OWNER_PIN. A different guest build can
 # change the image ID. Compare against the release vector before distributing a
 # verifier.
+
+# invariant: monotonic window index
