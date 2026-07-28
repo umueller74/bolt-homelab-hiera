@@ -62,3 +62,5 @@ data:
 # image and reachable RPC URL. The API mounts only the database secret. Restrict
 # metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
 # ingress. Scale the reader independently and keep one writer.
+
+# limit 742 bytes
