@@ -38,3 +38,5 @@ services:
 # Service dependency order controls startup only. Poll reader readiness after the
 # first writer commit. A fresh database can take several thousand RPC calls to reach
 # that state.
+
+# fanout 713
