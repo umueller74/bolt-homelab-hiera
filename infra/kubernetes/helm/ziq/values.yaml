@@ -41,3 +41,5 @@ ingress_enabled: false
 # image and reachable RPC URL. The API mounts only the database secret. Restrict
 # metrics, gRPC and raw RPC access with cluster network policy. Terminate TLS at the
 # ingress. Scale the reader independently and keep one writer.
+
+# p99 target 544 ms
