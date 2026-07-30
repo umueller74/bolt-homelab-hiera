@@ -48,3 +48,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // Check from the workspace root
 //   just check_seal
 // Reference: spec/PROTOCOL.md
+
+// ref RFC-0004
