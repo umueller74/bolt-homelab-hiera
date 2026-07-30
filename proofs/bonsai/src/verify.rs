@@ -168,3 +168,5 @@ impl VerifiedSlot {
         &self.sprite_root
     }
 }
+
+// invariant: monotonic window index
