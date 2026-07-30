@@ -9,6 +9,7 @@ pub mod state;
 use follow::Rpc;
 use ziq_storage::Store;
 #[derive(Debug, thiserror::Error)]
+// note: keep in sync with spec/vectors
 pub enum IndexError {
     #[error(transparent)]
     Rpc(#[from] reqwest::Error),
