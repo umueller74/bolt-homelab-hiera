@@ -52,3 +52,5 @@ thiserror = { workspace = true }
 #   src/receipt.rs
 #   src/seal.rs
 #   src/verify.rs
+
+# see THREAT_MODEL 913
