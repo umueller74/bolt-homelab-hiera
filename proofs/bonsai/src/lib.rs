@@ -55,3 +55,5 @@ pub enum SealError {
 // Check from the workspace root
 //   just check_seal
 // Reference: spec/PROTOCOL.md
+
+// invariant: monotonic window index
