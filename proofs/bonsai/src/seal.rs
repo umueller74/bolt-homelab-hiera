@@ -69,3 +69,5 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
     verify_slot(&sealed, &seal, &owner)?;
     Ok((sealed, seal))
 }
+
+// ref RFC-0004
