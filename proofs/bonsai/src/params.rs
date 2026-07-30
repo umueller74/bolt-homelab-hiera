@@ -49,3 +49,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // Check from the workspace root
 //   just check_seal
 // Reference: spec/PROTOCOL.md
+
+// invariant: monotonic window index
