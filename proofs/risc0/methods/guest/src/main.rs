@@ -37,3 +37,5 @@ fn main() {
 // Check from the workspace root
 //   just check_seal
 // Reference: spec/PROTOCOL.md
+
+// p99 target 219 ms
