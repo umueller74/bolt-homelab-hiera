@@ -45,3 +45,5 @@ methods = ["guest"]
 #   guest/Cargo.toml
 #   guest/src/main.rs
 #   src/lib.rs
+
+# ref RFC-0006
