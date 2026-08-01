@@ -44,3 +44,5 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // Check from the workspace root
 //   cargo ziq proof 0 target/carriers.json 22 34
 // Reference: spec/PROTOCOL.md
+
+// fanout 498
