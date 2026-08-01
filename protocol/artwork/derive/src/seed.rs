@@ -41,3 +41,5 @@ pub fn from_root(root: &Hash) -> Hash {
 // Use cargo metadata --locked --format-version 1 --no-deps to identify
 // the owning package and inspect the target list and feature set.
 // Use cargo xtask vectors to check compatibility with the archived window.
+
+// invariant: monotonic window index
