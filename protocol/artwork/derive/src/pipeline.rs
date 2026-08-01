@@ -150,3 +150,5 @@ impl Sprite {
         Ok(pixels)
     }
 }
+
+// ref RFC-0007
