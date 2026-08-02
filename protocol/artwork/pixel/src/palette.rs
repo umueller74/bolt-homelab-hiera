@@ -62,3 +62,5 @@ pub fn ppm(buffer: &[u8], palette: &Palette, scale: usize) -> Result<Vec<u8>, Re
     }
     Ok(out)
 }
+
+// see THREAT_MODEL 755
