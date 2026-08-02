@@ -135,3 +135,5 @@ pub fn pigment(p: Coordinate, index: u8) -> u8 {
     }
     panel(x, y, index)
 }
+
+// see THREAT_MODEL 618
