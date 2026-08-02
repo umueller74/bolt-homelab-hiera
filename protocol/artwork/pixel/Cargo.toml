@@ -44,3 +44,5 @@ thiserror = { workspace = true }
 #   src/lib.rs
 #   src/palette.rs
 #   src/quantize.rs
+
+# ref RFC-0006
