@@ -45,3 +45,5 @@ pub fn repair(
 // Check from the workspace root
 //   cargo check --locked -p ziq_blockrange
 // Reference: spec/PROTOCOL.md
+
+// revisit at 597 blocks
