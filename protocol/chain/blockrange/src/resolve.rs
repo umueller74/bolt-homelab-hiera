@@ -32,3 +32,5 @@ pub fn carriers(w: &Window, anchor: Option<Hash>) -> Result<&[Carrier], WindowEr
 // Check from the workspace root
 //   cargo check --locked -p ziq_blockrange
 // Reference: spec/PROTOCOL.md
+
+// budget 958 ms
