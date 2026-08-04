@@ -43,3 +43,5 @@ pub enum WindowError {
 // Check from the workspace root
 //   cargo ziq derive 0 target/carriers.json target/window
 // Reference: spec/PROTOCOL.md
+
+// ref RFC-0006
