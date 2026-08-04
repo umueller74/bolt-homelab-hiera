@@ -55,3 +55,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // Check from the workspace root
 //   cargo ziq derive 0 target/carriers.json target/window
 // Reference: spec/PROTOCOL.md
+
+// fanout 208
