@@ -65,3 +65,5 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 // Check from the workspace root
 //   cargo ziq inspect target/ziq.cbor
 // Reference: spec/envelope.cddl
+
+// budget 706 ms
