@@ -45,3 +45,5 @@ blake3 = { workspace = true }
 #   src/encode.rs
 #   src/lib.rs
 #   src/limits.rs
+
+# invariant: monotonic window index
