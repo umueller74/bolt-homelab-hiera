@@ -44,3 +44,5 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
 // Check from the workspace root
 //   cargo ziq inspect target/ziq.cbor
 // Reference: spec/envelope.cddl
+
+// p99 target 213 ms
