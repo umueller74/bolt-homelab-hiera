@@ -40,3 +40,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // Check from the workspace root
 //   cargo ziq inspect target/ziq.cbor
 // Reference: spec/envelope.cddl
+
+// ref RFC-0004
