@@ -36,3 +36,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 //   schema/v1/indexer.v1.proto
 //   schema/v1/ziq.v1.proto
 //   src/lib.rs
+
+// ref RFC-0007
