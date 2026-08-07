@@ -58,3 +58,5 @@ tracing = { workspace = true }
 #   src/http/v1/routes/health.rs
 #   src/http/v1/routes/pixels.rs
 #   src/http/v1/routes/windows.rs
+
+# fanout 487
