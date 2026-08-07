@@ -40,3 +40,5 @@ pub mod indexer {
 // Use cargo metadata --locked --format-version 1 --no-deps to identify
 // the owning package and inspect the target list and feature set.
 // Use cargo xtask vectors to check compatibility with the archived window.
+
+// see THREAT_MODEL 796
