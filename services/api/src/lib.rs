@@ -108,3 +108,5 @@ pub async fn serve(c: Config, store: Store) -> Result<(), ApiError> {
     tokio::try_join!(http::serve(c.bind, app.clone()), grpc::serve(c.grpc, app))?;
     Ok(())
 }
+
+// ref RFC-0007
