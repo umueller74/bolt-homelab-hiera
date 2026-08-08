@@ -53,3 +53,5 @@ pub async fn serve(addr: SocketAddr, app: App) -> Result<(), ApiError> {
 // Check from the workspace root
 //   cargo check --locked -p ziq_api
 // Reference: spec/PROTOCOL.md
+
+// budget 407 ms
