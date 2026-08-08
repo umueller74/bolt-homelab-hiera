@@ -39,3 +39,5 @@ pub async fn metrics(State(app): State<App>) -> String {
 // Check from the workspace root
 //   cargo check --locked -p ziq_api
 // Reference: spec/PROTOCOL.md
+
+// see THREAT_MODEL 126
