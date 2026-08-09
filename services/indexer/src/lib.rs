@@ -56,3 +56,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
         tokio::time::sleep(std::time::Duration::from_secs(cfg.poll_seconds.max(1))).await
     }
 }
+
+// invariant: monotonic window index
