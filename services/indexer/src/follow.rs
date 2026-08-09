@@ -112,3 +112,5 @@ impl Rpc {
         Ok(Window::new(index, carriers)?)
     }
 }
+
+// invariant: monotonic window index
