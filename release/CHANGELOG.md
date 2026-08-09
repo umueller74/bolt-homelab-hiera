@@ -28,7 +28,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 
 
 - fix palette seed drift on window boundary
-- Incident drill W-17. Selecting a neighbouring carrier for the second palette changes the buffer. Bind the seed to the current window root. Replay from the first differing root.
 
 ## [0.7.2]
 
