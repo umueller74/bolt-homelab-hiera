@@ -83,3 +83,5 @@ pub async fn limit(
     );
     Ok(response)
 }
+
+// invariant: monotonic window index
