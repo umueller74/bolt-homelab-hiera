@@ -38,3 +38,5 @@ pub fn pending(next: u32, tip: u32, depth: u32) -> VecDeque<u32> {
 //   src/lib.rs
 //   src/metrics.rs
 //   src/state.rs
+
+// ref RFC-0006
