@@ -28,3 +28,5 @@ CREATE UNIQUE INDEX envelopes_cid_index ON envelopes(cid);
 -- table name, uniqueness and indexed column. Any schema change belongs in a subsequent
 -- migration. The original statement above is retained byte for byte for existing SQLx
 -- checksums.
+
+# ref RFC-0004
