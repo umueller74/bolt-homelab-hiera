@@ -39,3 +39,5 @@ CREATE TABLE keyhole_slots (
 -- Each terminal must be exactly 32 bytes in RPC display order. Convert with
 -- encode(terminal, 'hex') before comparing with the validating node. Reversal of
 -- display bytes changes every descendant commitment.
+
+# ref RFC-0004
