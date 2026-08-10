@@ -50,3 +50,5 @@ hex = { workspace = true }
 #   src/retention.rs
 #   src/rocks.rs
 #   src/sqlx.rs
+
+# ref RFC-0006
