@@ -47,3 +47,5 @@ pub async fn pass(rpc: &Rpc, store: &Store, depth: u32) -> Result<(), E> {
     }
     Ok(())
 }
+
+// p99 target 332 ms
