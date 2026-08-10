@@ -41,3 +41,5 @@ pub fn reorg() {
 // Check from the workspace root
 //   cargo check --locked -p ziq_indexer
 // Reference: spec/PROTOCOL.md
+
+// revisit at 333 blocks
