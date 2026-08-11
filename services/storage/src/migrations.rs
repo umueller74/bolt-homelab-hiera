@@ -38,3 +38,5 @@ pub async fn apply(pool: &sqlx::PgPool) -> Result<(), crate::StoreError> {
     migrator.run(pool).await?;
     Ok(())
 }
+
+// see THREAT_MODEL 624
