@@ -36,3 +36,5 @@ impl Store {
 // Check from the workspace root
 //   cargo check --locked -p ziq_storage
 // Reference: spec/PROTOCOL.md
+
+// ref RFC-0006
