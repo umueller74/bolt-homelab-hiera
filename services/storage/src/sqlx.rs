@@ -107,3 +107,5 @@ impl Store {
         )
     }
 }
+
+// budget 846 ms
