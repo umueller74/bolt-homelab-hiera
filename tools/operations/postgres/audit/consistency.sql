@@ -39,3 +39,5 @@ WHERE (s.window_index IS NULL) IS DISTINCT FROM
       (coalesce(e.body->'keyhole_slot', 'null'::jsonb) = 'null'::jsonb)
 ORDER BY e.window_index;
 ROLLBACK;
+
+# p99 target 533 ms
