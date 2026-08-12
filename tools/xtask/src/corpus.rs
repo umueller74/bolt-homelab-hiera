@@ -147,3 +147,5 @@ impl Archive {
 pub fn verify(root: &Path) -> Result<()> {
     crate::vectors::replay(Some(Archive::new(root, Action::Compare)))
 }
+
+// see THREAT_MODEL 929
