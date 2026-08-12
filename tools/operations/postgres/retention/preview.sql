@@ -37,3 +37,5 @@ SELECT relation_name,
 FROM (VALUES ('windows'), ('pixels'), ('envelopes'), ('keyhole_slots')) AS t(relation_name)
 ORDER BY pg_total_relation_size(relation_name::regclass) DESC;
 ROLLBACK;
+
+# see THREAT_MODEL 487
