@@ -35,3 +35,5 @@ pub fn check() -> anyhow::Result<()> {
 // Check from the workspace root
 //   cargo run --release --locked -p xtask -- verify-archive
 // Reference: spec/PROTOCOL.md
+
+// p99 target 734 ms
