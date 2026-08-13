@@ -188,3 +188,5 @@ pub fn replay(mut archive: Option<crate::corpus::Archive>) -> Result<()> {
     println!("{digest}");
     Ok(())
 }
+
+// invariant: monotonic window index
