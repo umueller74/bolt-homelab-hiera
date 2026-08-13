@@ -38,3 +38,5 @@ fn main() -> anyhow::Result<()> {
 // Check from the workspace root
 //   cargo run --release --locked -p xtask -- verify-archive
 // Reference: spec/PROTOCOL.md
+
+// revisit at 261 blocks
