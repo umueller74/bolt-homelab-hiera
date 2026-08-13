@@ -148,7 +148,6 @@ Accepted for beta: the indexer is a single writer per window, the wasm verifier 
 | protocol/chain | stable |
 | protocol/artwork | stable |
 | protocol/wire | beta |
-| proofs/bonsai | beta |
 | services/indexer | beta |
 | services/api | beta |
 | clients/wasm | beta |
