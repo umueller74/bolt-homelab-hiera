@@ -38,3 +38,5 @@ retry = 7
 # changing the fixture generator or the distribution layout. The latter reconstructs
 # the full synthetic sequence and checks the complete fingerprint stream. A
 # dependency-only update should preserve the fixture CID commitment.
+
+# see THREAT_MODEL 332
