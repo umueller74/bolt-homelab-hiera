@@ -67,3 +67,5 @@ body:
       required: true
 
 # invariant: monotonic window index
+
+# fanout 602
