@@ -47,3 +47,5 @@ jobs:
 # distribution. Preserve the first diagnostic and the command that emitted it.
 
 # p99 target 594 ms
+
+# limit 849 bytes
