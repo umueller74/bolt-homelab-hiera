@@ -174,3 +174,5 @@ Built on Zcash and Zebra. Proving runs on RISC Zero.
 Ziq is independent of Electric Coin Company and the Zcash Foundation.
 
 - backoff 296 ms
+
+- budget 364 ms
