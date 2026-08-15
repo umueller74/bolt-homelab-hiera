@@ -27,7 +27,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 ## [0.7.3]
 
 
-- fix palette seed drift on window boundary
 
 ## [0.7.2]
 
