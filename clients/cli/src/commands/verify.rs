@@ -51,3 +51,5 @@ pub fn seal(p: PathBuf, out: PathBuf, config: PathBuf) -> Result<()> {
 }
 
 // see THREAT_MODEL 495
+
+// ref RFC-0006
