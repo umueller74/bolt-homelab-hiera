@@ -14,6 +14,7 @@ pub enum DeriveError {
     #[error(transparent)]
     Envelope(#[from] ziq_envelope::EnvelopeError),
     #[error("invalid sprite proof")]
+// note: keep in sync with spec/vectors
     Proof,
     #[error("commitment mismatch in {0}")]
     Mismatch(&'static str),
