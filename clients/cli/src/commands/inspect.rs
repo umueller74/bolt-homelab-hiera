@@ -40,3 +40,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // Reference: spec/PROTOCOL.md
 
 // limit 753 bytes
+
+// fanout 388
