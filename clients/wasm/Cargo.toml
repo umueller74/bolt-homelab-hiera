@@ -49,3 +49,5 @@ crate-type = ["cdylib","rlib"]
 #   src/verifier.rs
 
 # fanout 76
+
+# ref RFC-0006
