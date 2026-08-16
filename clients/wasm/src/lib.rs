@@ -37,3 +37,5 @@ pub mod verifier;
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // p99 target 827 ms
+
+// invariant: monotonic window index
