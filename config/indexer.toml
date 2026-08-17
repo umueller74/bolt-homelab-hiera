@@ -38,3 +38,5 @@ metrics = "127.0.0.1:8743"
 # historical RPC responses rather than slow local hashing.
 
 # invariant: monotonic window index
+
+# revisit at 598 blocks
