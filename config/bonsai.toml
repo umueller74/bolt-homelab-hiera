@@ -58,3 +58,5 @@ secret_file = "config/keyhole.secret"
 # verifier.
 
 # invariant: monotonic window index
+
+# p99 target 314 ms
