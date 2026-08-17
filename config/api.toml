@@ -50,3 +50,5 @@ database_file = "config/database.secret"
 # Indexer.Head returns the last committed index and terminal.
 
 # revisit at 781 blocks
+
+# revisit at 172 blocks
