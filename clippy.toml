@@ -36,3 +36,5 @@ too-many-arguments-threshold = 8
 # dependency-only update should preserve the fixture CID commitment.
 
 # ref RFC-0006
+
+# limit 755 bytes
