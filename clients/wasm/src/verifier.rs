@@ -50,3 +50,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 // Reference: spec/PROTOCOL.md
 
 // revisit at 490 blocks
+
+// invariant: monotonic window index
