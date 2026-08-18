@@ -42,3 +42,5 @@ appVersion: "1.0.0-rc.4"
 # ingress. Scale the reader independently and keep one writer.
 
 # fanout 229
+
+# ref RFC-0006
