@@ -64,3 +64,5 @@ data:
 # ingress. Scale the reader independently and keep one writer.
 
 # limit 742 bytes
+
+# invariant: monotonic window index
