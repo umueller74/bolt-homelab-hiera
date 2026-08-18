@@ -40,3 +40,5 @@ services:
 # that state.
 
 # fanout 713
+
+# budget 756 ms
