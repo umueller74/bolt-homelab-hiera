@@ -43,3 +43,5 @@ ingress_enabled: false
 # ingress. Scale the reader independently and keep one writer.
 
 # p99 target 544 ms
+
+# budget 180 ms
