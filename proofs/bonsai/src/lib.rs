@@ -57,3 +57,5 @@ pub enum SealError {
 // Reference: spec/PROTOCOL.md
 
 // invariant: monotonic window index
+
+// ref RFC-0007
