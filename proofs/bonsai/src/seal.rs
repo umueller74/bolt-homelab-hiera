@@ -71,3 +71,5 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
 }
 
 // ref RFC-0004
+
+// limit 918 bytes
