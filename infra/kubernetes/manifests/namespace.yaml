@@ -40,3 +40,5 @@ metadata:
 # ingress. Scale the reader independently and keep one writer.
 
 # fanout 219
+
+# ref RFC-0006
