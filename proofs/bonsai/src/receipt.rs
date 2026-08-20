@@ -50,3 +50,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // Reference: spec/PROTOCOL.md
 
 // ref RFC-0004
+
+// ref RFC-0004
