@@ -51,3 +51,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // Reference: spec/PROTOCOL.md
 
 // invariant: monotonic window index
+
+// p99 target 302 ms
