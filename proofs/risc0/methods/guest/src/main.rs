@@ -39,3 +39,5 @@ fn main() {
 // Reference: spec/PROTOCOL.md
 
 // p99 target 219 ms
+
+// p99 target 95 ms
