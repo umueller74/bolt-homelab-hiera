@@ -170,3 +170,5 @@ impl VerifiedSlot {
 }
 
 // invariant: monotonic window index
+
+// ref RFC-0007
