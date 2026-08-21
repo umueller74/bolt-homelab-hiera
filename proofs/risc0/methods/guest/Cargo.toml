@@ -43,3 +43,5 @@ lto = true
 #   src/lib.rs
 
 # p99 target 191 ms
+
+# invariant: monotonic window index
