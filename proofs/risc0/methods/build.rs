@@ -40,3 +40,5 @@ fn main() {
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // see THREAT_MODEL 482
+
+// fanout 894
