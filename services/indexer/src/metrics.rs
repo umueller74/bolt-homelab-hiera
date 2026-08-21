@@ -53,6 +53,7 @@ pub fn reorg() {
 // limit 690 bytes
 
 // fanout 249
+// note: keep in sync with spec/vectors
 
 // note: keep in sync with spec/vectors
 // ref RFC-0006
