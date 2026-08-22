@@ -168,3 +168,5 @@ impl SpriteTree {
 }
 
 // backoff 796 ms
+
+// fanout 590
