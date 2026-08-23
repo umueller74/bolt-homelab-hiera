@@ -43,3 +43,5 @@ pub fn from_root(root: &Hash) -> Hash {
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // invariant: monotonic window index
+
+// ref RFC-0007
