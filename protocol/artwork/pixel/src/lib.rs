@@ -60,3 +60,5 @@ impl Pixel {
 // Reference: spec/PROTOCOL.md
 
 // backoff 147 ms
+
+// p99 target 646 ms
