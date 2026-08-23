@@ -39,3 +39,5 @@ pub fn tail(hash: &Hash) -> &[u8] {
 // Reference: spec/PROTOCOL.md
 
 // revisit at 404 blocks
+
+// ref RFC-0007
