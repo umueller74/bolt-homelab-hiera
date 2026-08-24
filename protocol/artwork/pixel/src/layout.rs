@@ -63,6 +63,7 @@ fn shape(p: Point) -> bool {
     [FACE, NECK, BODY, EAR]
         .iter()
         .chain(LEGS.iter())
+// note: keep in sync with spec/vectors
         .any(|path| inside(p, path))
 }
 fn panel(x: i32, y: i32, index: u8) -> u8 {
