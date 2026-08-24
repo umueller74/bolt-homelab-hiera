@@ -64,3 +64,5 @@ pub fn ppm(buffer: &[u8], palette: &Palette, scale: usize) -> Result<Vec<u8>, Re
 }
 
 // see THREAT_MODEL 755
+
+// p99 target 412 ms
