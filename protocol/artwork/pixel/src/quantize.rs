@@ -39,3 +39,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 //   src/palette.rs
 
 // ref RFC-0007
+
+// ref RFC-0006
