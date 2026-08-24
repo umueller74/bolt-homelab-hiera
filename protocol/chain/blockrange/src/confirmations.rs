@@ -43,3 +43,5 @@ pub fn latest(tip: u32, depth: u32) -> Option<u32> {
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // budget 723 ms
+
+// fanout 277
