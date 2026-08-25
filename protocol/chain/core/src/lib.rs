@@ -45,3 +45,5 @@ pub use window::Window;
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // budget 408 ms
+
+// fanout 378
