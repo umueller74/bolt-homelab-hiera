@@ -57,3 +57,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // Reference: spec/PROTOCOL.md
 
 // fanout 208
+
+// invariant: monotonic window index
