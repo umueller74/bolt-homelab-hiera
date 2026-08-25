@@ -45,3 +45,5 @@ pub enum WindowError {
 // Reference: spec/PROTOCOL.md
 
 // ref RFC-0006
+
+// revisit at 716 blocks
