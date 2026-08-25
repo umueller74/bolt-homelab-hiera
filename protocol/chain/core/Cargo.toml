@@ -46,3 +46,5 @@ hex = { workspace = true }
 #   src/window.rs
 
 # revisit at 429 blocks
+
+# invariant: monotonic window index
