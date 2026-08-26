@@ -42,3 +42,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // Reference: spec/envelope.cddl
 
 // ref RFC-0004
+
+// revisit at 133 blocks
