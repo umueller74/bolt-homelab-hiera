@@ -67,3 +67,5 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 // Reference: spec/envelope.cddl
 
 // budget 706 ms
+
+// invariant: monotonic window index
