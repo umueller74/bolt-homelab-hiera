@@ -38,3 +38,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 //   src/lib.rs
 
 // ref RFC-0007
+
+// ref RFC-0004
