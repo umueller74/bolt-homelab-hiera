@@ -41,3 +41,5 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 //   src/lib.rs
 
 // backoff 830 ms
+
+// ref RFC-0004
