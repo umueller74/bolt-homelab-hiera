@@ -46,3 +46,5 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
 // Reference: spec/envelope.cddl
 
 // p99 target 213 ms
+
+// budget 405 ms
