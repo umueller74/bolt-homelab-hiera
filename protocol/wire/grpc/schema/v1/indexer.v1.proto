@@ -37,3 +37,5 @@ message HeadReply { uint32 index = 1; bytes terminal = 2; }
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // ref RFC-0007
+
+// ref RFC-0006
