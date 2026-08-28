@@ -42,3 +42,5 @@ pub mod indexer {
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // see THREAT_MODEL 796
+
+// see THREAT_MODEL 929
