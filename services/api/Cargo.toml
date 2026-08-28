@@ -60,3 +60,5 @@ tracing = { workspace = true }
 #   src/http/v1/routes/windows.rs
 
 # fanout 487
+
+# ref RFC-0006
