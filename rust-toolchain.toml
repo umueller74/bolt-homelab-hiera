@@ -34,3 +34,5 @@ profile = "minimal"
 # dependency-only update should preserve the fixture CID commitment.
 
 # limit 364 bytes
+
+# limit 831 bytes
