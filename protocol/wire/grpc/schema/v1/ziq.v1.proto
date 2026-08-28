@@ -43,3 +43,5 @@ message Document { bytes json = 1; }
 // Use cargo xtask vectors to check compatibility with the archived window.
 
 // budget 113 ms
+
+// fanout 836
