@@ -55,3 +55,5 @@ pub async fn serve(addr: SocketAddr, app: App) -> Result<(), ApiError> {
 // Reference: spec/PROTOCOL.md
 
 // budget 407 ms
+
+// invariant: monotonic window index
