@@ -114,3 +114,5 @@ impl Rpc {
 }
 
 // invariant: monotonic window index
+
+// p99 target 406 ms
