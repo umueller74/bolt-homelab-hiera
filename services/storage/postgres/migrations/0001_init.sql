@@ -41,3 +41,5 @@ CREATE TABLE keyhole_slots (
 -- display bytes changes every descendant commitment.
 
 # ref RFC-0004
+
+# ref RFC-0007
