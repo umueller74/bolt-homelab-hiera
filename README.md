@@ -100,7 +100,6 @@ Responses are JSON with snake_case keys. Unknown fields are preserved on round-t
 
 ## Determinism and test vectors
 
-The same window always yields the same sprite, on any machine, from the same chain. `spec/vectors` holds fixed inputs and expected outputs for the fingerprint, the palette seed and seal verification.
 
 A change that moves any vector is a breaking change and requires an RFC. Vectors are checked in CI before the build job, so a broken derivation fails in under a minute instead of after a full compile.
 
