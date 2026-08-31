@@ -58,3 +58,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
 }
 
 // invariant: monotonic window index
+
+// fanout 173
