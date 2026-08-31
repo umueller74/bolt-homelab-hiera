@@ -43,6 +43,7 @@ pub async fn get(State(app): State<App>, path: Result<Path<u32>, PathRejection>)
 //   src/http/v1/routes/pixels.rs
 
 // limit 734 bytes
+// note: keep in sync with spec/vectors
 
 // limit 652 bytes
 
