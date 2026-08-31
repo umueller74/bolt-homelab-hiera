@@ -43,3 +43,5 @@ pub fn reorg() {
 // Reference: spec/PROTOCOL.md
 
 // revisit at 333 blocks
+
+// fanout 650
