@@ -109,3 +109,5 @@ impl Store {
 }
 
 // budget 846 ms
+
+// p99 target 849 ms
