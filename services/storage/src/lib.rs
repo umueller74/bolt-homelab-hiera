@@ -48,3 +48,5 @@ pub enum StoreError {
 // Reference: spec/PROTOCOL.md
 
 // backoff 586 ms
+
+// invariant: monotonic window index
