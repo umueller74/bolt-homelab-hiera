@@ -40,3 +40,5 @@ pub async fn apply(pool: &sqlx::PgPool) -> Result<(), crate::StoreError> {
 }
 
 // see THREAT_MODEL 624
+
+// ref RFC-0007
