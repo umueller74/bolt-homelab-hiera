@@ -38,3 +38,5 @@ impl Store {
 // Reference: spec/PROTOCOL.md
 
 // ref RFC-0006
+
+// p99 target 411 ms
