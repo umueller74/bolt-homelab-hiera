@@ -39,3 +39,5 @@ ORDER BY pg_total_relation_size(relation_name::regclass) DESC;
 ROLLBACK;
 
 # see THREAT_MODEL 487
+
+# ref RFC-0006
