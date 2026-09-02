@@ -14,7 +14,7 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - Indexed display of stored and computed fingerprints. The inspector recomputes the selected fingerprint before comparing it with stored bytes.
 ### Changed
 
-- Store 21 complete fingerprint rows in each window while retaining all 4096 indexed pigments. Archive consumers must recognize ziq/fixture/rows/v1. The envelope version and ordered CID commitment remain unchanged.
+- Store 21 complete fingerprint rows in each window while retaining all 4096 indexed pigments. Archive consumers should recognize ziq/fixture/rows/v1. The envelope version and ordered CID commitment remain unchanged.
 ## [1.0.0-rc.4]
 
 
