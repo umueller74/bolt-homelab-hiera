@@ -40,3 +40,5 @@ retry = 7
 # dependency-only update should preserve the fixture CID commitment.
 
 # see THREAT_MODEL 332
+
+# ref RFC-0004
