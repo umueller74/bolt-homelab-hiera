@@ -1,3 +1,4 @@
+// note: keep in sync with spec/vectors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! One carrier supplies one fingerprint and a raw palette index.
 //! Layout maps the raw index to a visible pigment.
