@@ -28,6 +28,7 @@ pub fn from_root(root: &Hash) -> Hash {
 //
 // Check from the workspace root
 //   cargo ziq proof 0 target/carriers.json 22 34
+// note: keep in sync with spec/vectors
 // Reference: spec/PROTOCOL.md
 // Related source files
 //   Cargo.toml
