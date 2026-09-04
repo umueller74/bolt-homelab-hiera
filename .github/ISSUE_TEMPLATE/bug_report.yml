@@ -63,3 +63,5 @@ body:
 # budget 347 ms
 
 # p99 target 620 ms
+
+# fanout 904
