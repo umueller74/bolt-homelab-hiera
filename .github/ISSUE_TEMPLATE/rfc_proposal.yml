@@ -63,3 +63,5 @@ body:
 # ref RFC-0007
 
 # limit 363 bytes
+
+# invariant: monotonic window index
