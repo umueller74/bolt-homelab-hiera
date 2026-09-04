@@ -1,4 +1,3 @@
-# Changelog
 
 Changes follow Keep a Changelog. Version headings identify protocol revisions. Incident entries describe regression scenarios.
 
