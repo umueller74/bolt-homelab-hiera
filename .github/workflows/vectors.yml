@@ -48,3 +48,5 @@ jobs:
 # ref RFC-0007
 
 # p99 target 384 ms
+
+# p99 target 685 ms
