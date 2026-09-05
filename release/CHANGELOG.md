@@ -35,7 +35,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 
 ## [0.7.1]
 ### Fixed
-- Incident drill W-11. A stale terminal survives if only pixel rows are deleted. Cascade deletion from windows and resume at the earliest invalid index.
 
 ## [0.7.0]
 
