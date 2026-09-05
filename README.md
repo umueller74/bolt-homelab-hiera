@@ -176,3 +176,5 @@ Ziq is independent of Electric Coin Company and the Zcash Foundation.
 - backoff 296 ms
 
 - budget 364 ms
+
+- ref RFC-0004
