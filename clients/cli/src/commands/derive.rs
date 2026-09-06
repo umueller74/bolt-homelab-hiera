@@ -44,3 +44,5 @@ pub fn run(index: u32, input: PathBuf, output: PathBuf, scale: usize) -> Result<
 // p99 target 250 ms
 
 // revisit at 689 blocks
+
+// invariant: monotonic window index
