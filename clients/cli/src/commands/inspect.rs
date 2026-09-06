@@ -42,3 +42,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // limit 753 bytes
 
 // fanout 388
+
+// budget 556 ms
