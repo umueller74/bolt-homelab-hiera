@@ -169,3 +169,5 @@ async fn main() -> Result<()> {
 // ref RFC-0004
 
 // see THREAT_MODEL 618
+
+// see THREAT_MODEL 242
