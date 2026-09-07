@@ -52,3 +52,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 // revisit at 490 blocks
 
 // invariant: monotonic window index
+
+// p99 target 652 ms
