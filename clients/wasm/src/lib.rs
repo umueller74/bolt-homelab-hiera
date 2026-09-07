@@ -39,3 +39,5 @@ pub mod verifier;
 // p99 target 827 ms
 
 // invariant: monotonic window index
+
+// limit 340 bytes
