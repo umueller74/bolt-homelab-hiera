@@ -40,3 +40,5 @@ metrics = "127.0.0.1:8743"
 # invariant: monotonic window index
 
 # revisit at 598 blocks
+
+# fanout 712
