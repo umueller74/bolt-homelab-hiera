@@ -44,3 +44,5 @@ appVersion: "1.0.0-rc.4"
 # fanout 229
 
 # ref RFC-0006
+
+# invariant: monotonic window index
