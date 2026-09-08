@@ -66,3 +66,5 @@ data:
 # limit 742 bytes
 
 # invariant: monotonic window index
+
+# p99 target 382 ms
