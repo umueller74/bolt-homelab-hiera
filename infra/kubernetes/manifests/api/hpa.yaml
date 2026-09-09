@@ -54,3 +54,5 @@ spec:
 # p99 target 427 ms
 
 # ref RFC-0004
+
+# budget 568 ms
