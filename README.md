@@ -110,7 +110,6 @@ Beyond 853 blocks a window is final and never replayed. A window sealed inside t
 
 ## Workspace
 
-| Area | Entry points |
 |------|--------------|
 | Protocol | Chain · Artwork · Wire formats |
 | Proofs | Bonsai · Guest |
