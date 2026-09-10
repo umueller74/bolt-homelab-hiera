@@ -53,3 +53,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // invariant: monotonic window index
 
 // p99 target 302 ms
+
+// ref RFC-0007
