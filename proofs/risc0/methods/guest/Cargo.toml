@@ -45,3 +45,5 @@ lto = true
 # p99 target 191 ms
 
 # invariant: monotonic window index
+
+# ref RFC-0006
