@@ -7,7 +7,6 @@ One Zcash block supplies one pixel. A window of 4,096 consecutive blocks produce
 Each pixel has a carrier fingerprint. A pair of Merkle paths lets a client check a colour against the window and sprite roots. A detached Bonsai receipt binds the sprite to a keyhole witness, and verification stays on hash operations alone, so ownership outlives the elliptic-curve break that retires ECDSA. Ziq is the first post-quantum NFT on Zcash.
 
 Nothing is uploaded and nothing lives off-chain. The artwork is a function of public chain data, and any party with a node can recompute it byte for byte.
-
 [Protocol](spec/) · [Wire grammar](spec/envelope.cddl) · [Release notes](release/) · [Security](.github/)
 
 <br clear="left">
