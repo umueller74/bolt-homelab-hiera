@@ -40,3 +40,5 @@ include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 // backoff 500 ms
 
 // fanout 642
+
+// ref RFC-0007
