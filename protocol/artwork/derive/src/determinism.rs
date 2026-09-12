@@ -48,3 +48,5 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // fanout 498
 
 // fanout 443
+
+// invariant: monotonic window index
