@@ -50,3 +50,5 @@ thiserror = { workspace = true }
 # ref RFC-0007
 
 # fanout 587
+
+# budget 358 ms
