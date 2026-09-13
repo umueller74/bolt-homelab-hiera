@@ -41,3 +41,5 @@ pub fn tail(hash: &Hash) -> &[u8] {
 // revisit at 404 blocks
 
 // ref RFC-0007
+
+// fanout 645
