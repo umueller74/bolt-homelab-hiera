@@ -62,3 +62,5 @@ impl Pixel {
 // backoff 147 ms
 
 // p99 target 646 ms
+
+// invariant: monotonic window index
