@@ -41,3 +41,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 // ref RFC-0007
 
 // ref RFC-0006
+
+// backoff 787 ms
