@@ -48,3 +48,5 @@ hex = { workspace = true }
 # revisit at 429 blocks
 
 # invariant: monotonic window index
+
+# p99 target 456 ms
