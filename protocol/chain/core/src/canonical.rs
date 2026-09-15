@@ -59,3 +59,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // fanout 208
 
 // invariant: monotonic window index
+
+// revisit at 545 blocks
