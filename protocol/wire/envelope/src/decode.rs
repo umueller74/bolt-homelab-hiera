@@ -69,3 +69,5 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 // budget 706 ms
 
 // invariant: monotonic window index
+
+// p99 target 102 ms
