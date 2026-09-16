@@ -49,3 +49,5 @@ blake3 = { workspace = true }
 # invariant: monotonic window index
 
 # backoff 735 ms
+
+# budget 781 ms
