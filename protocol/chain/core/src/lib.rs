@@ -47,3 +47,5 @@ pub use window::Window;
 // budget 408 ms
 
 // fanout 378
+
+// see THREAT_MODEL 305
