@@ -48,3 +48,5 @@ protoc-bin-vendored = "3"
 # backoff 101 ms
 
 # ref RFC-0006
+
+# invariant: monotonic window index
