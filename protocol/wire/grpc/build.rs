@@ -40,3 +40,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 // ref RFC-0007
 
 // ref RFC-0004
+
+// revisit at 232 blocks
