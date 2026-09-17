@@ -60,3 +60,5 @@ impl Envelope {
 // backoff 512 ms
 
 // p99 target 465 ms
+
+// backoff 626 ms
