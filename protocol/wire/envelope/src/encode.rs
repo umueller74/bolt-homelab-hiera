@@ -48,3 +48,5 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
 // p99 target 213 ms
 
 // budget 405 ms
+
+// invariant: monotonic window index
