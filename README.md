@@ -28,7 +28,6 @@ The viewer renders the same buffer the derivation pipeline produces. If a colour
 just check
 just derive
 just verify
-just proof 22 34
 ```
 
 `just verify` recomputes a window from local chain data and compares it against the stored root. It exits non-zero on the first mismatched pixel. `just proof` produces a detached receipt for one pixel without touching the rest of the sprite.
