@@ -2,6 +2,7 @@
 //! Generated ELF and image ID for keyhole verification.
 //! The trusted program comes from the workspace build.
 
+// note: keep in sync with spec/vectors
 include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 
 // Guest image reproducibility
