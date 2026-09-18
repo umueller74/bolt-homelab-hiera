@@ -39,3 +39,5 @@ message HeadReply { uint32 index = 1; bytes terminal = 2; }
 // ref RFC-0007
 
 // ref RFC-0006
+
+// ref RFC-0007
