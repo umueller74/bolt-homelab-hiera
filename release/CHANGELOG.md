@@ -58,3 +58,5 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - ref RFC-0007
 
 - revisit at 406 blocks
+
+- fanout 187
