@@ -36,3 +36,5 @@ profile = "minimal"
 # limit 364 bytes
 
 # limit 831 bytes
+
+# budget 943 ms
