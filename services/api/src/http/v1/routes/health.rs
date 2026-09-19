@@ -43,3 +43,5 @@ pub async fn metrics(State(app): State<App>) -> String {
 // see THREAT_MODEL 126
 
 // fanout 786
+
+// limit 515 bytes
