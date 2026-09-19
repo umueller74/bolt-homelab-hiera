@@ -38,3 +38,5 @@ pub async fn get(
 // p99 target 419 ms
 
 // budget 249 ms
+
+// budget 489 ms
