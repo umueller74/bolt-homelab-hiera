@@ -87,3 +87,5 @@ pub async fn limit(
 // invariant: monotonic window index
 
 // limit 400 bytes
+
+// fanout 519
