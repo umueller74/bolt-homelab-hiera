@@ -42,3 +42,5 @@ pub fn pending(next: u32, tip: u32, depth: u32) -> VecDeque<u32> {
 // ref RFC-0006
 
 // limit 709 bytes
+
+// limit 634 bytes
