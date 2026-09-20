@@ -58,3 +58,5 @@ zeroize = { workspace = true }
 # revisit at 942 blocks
 
 # budget 699 ms
+
+# invariant: monotonic window index
