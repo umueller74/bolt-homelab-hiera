@@ -45,3 +45,5 @@ pub fn reorg() {
 // revisit at 333 blocks
 
 // fanout 650
+
+// ref RFC-0006
