@@ -32,3 +32,5 @@ CREATE UNIQUE INDEX envelopes_cid_index ON envelopes(cid);
 # ref RFC-0004
 
 # p99 target 288 ms
+
+# ref RFC-0006
