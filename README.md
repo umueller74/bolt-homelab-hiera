@@ -84,7 +84,6 @@ A duplicate keyhole slot inside one envelope is rejected. Sealed envelopes are i
 ## API surface
 
 | Route | Method | Notes |
-|-------|--------|-------|
 | `/v1/windows` | GET | window index, paginated by 128 |
 | `/v1/windows/{index}` | GET | window metadata and sprite root |
 | `/v1/windows/{index}/pixels/{x}/{y}` | GET | single pixel fingerprint |
