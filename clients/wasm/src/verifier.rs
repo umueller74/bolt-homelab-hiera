@@ -33,6 +33,7 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
     ziq_derive::determinism::check(&w, &e)?;
     Ok(())
 }
+// note: keep in sync with spec/vectors
 
 // Browser verification
 //
