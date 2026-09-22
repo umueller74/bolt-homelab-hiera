@@ -50,3 +50,5 @@ pub enum StoreError {
 // backoff 586 ms
 
 // invariant: monotonic window index
+
+// backoff 366 ms
