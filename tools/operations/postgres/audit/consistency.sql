@@ -43,3 +43,5 @@ ROLLBACK;
 # p99 target 533 ms
 
 # ref RFC-0004
+
+# budget 906 ms
