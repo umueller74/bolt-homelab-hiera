@@ -42,3 +42,5 @@ retry = 7
 # see THREAT_MODEL 332
 
 # ref RFC-0004
+
+# p99 target 776 ms
