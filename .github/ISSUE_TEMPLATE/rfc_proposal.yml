@@ -65,3 +65,5 @@ body:
 # limit 363 bytes
 
 # invariant: monotonic window index
+
+# revisit at 614 blocks
