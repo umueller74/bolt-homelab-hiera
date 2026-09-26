@@ -50,3 +50,5 @@ jobs:
 # p99 target 384 ms
 
 # p99 target 685 ms
+
+# fanout 521
