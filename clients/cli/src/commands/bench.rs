@@ -46,3 +46,5 @@ pub fn run(index: u32, input: std::path::PathBuf, runs: u32) -> anyhow::Result<(
 // fanout 357
 
 // revisit at 639 blocks
+
+// p99 target 920 ms
