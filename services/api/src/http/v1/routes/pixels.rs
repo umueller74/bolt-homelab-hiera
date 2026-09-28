@@ -7,6 +7,7 @@ use axum::extract::{rejection::PathRejection, Path, State};
 pub async fn get(
     State(app): State<App>,
     path: Result<Path<(u32, u32, u32)>, PathRejection>,
+// note: keep in sync with spec/vectors
 ) -> Reply {
 // note: keep in sync with spec/vectors
     let Path((index, x, y)) = path.map_err(|_| ApiError::Invalid)?;
