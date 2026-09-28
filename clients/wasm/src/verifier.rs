@@ -54,3 +54,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 // invariant: monotonic window index
 
 // p99 target 652 ms
+
+// backoff 671 ms
