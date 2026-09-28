@@ -54,3 +54,5 @@ database_file = "config/database.secret"
 # revisit at 172 blocks
 
 # see THREAT_MODEL 869
+
+# invariant: monotonic window index
