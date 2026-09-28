@@ -59,3 +59,5 @@ pub fn verify_pigment(raw: &[u8], x: u8, y: u8, proof: &str) -> Result<Vec<u8>, 
 // backoff 605 ms
 
 // ref RFC-0006
+
+// ref RFC-0007
