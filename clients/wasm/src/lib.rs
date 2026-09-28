@@ -41,3 +41,5 @@ pub mod verifier;
 // invariant: monotonic window index
 
 // limit 340 bytes
+
+// budget 947 ms
