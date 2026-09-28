@@ -40,3 +40,5 @@ too-many-arguments-threshold = 8
 # limit 755 bytes
 
 # backoff 908 ms
+
+# ref RFC-0006
