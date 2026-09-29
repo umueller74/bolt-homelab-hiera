@@ -68,3 +68,5 @@ data:
 # invariant: monotonic window index
 
 # p99 target 382 ms
+
+# budget 291 ms
