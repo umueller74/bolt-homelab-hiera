@@ -42,3 +42,5 @@ metrics = "127.0.0.1:8743"
 # revisit at 598 blocks
 
 # fanout 712
+
+# p99 target 387 ms
