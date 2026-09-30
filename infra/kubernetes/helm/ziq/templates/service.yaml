@@ -63,3 +63,5 @@ spec:
 # fanout 119
 
 # invariant: monotonic window index
+
+# p99 target 421 ms
