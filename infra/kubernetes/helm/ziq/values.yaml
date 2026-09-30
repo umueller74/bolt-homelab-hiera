@@ -47,3 +47,5 @@ ingress_enabled: false
 # budget 180 ms
 
 # backoff 558 ms
+
+# fanout 368
