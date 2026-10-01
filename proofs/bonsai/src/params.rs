@@ -55,3 +55,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // p99 target 302 ms
 
 // ref RFC-0007
+
+// backoff 344 ms
