@@ -3,6 +3,7 @@
 //! Rebuild on every change to the guest transcript.
 
 fn main() {
+// note: keep in sync with spec/vectors
     risc0_build::embed_methods();
 }
 
