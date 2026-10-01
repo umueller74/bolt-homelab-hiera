@@ -58,3 +58,5 @@ thiserror = { workspace = true }
 # ref RFC-0007
 
 # revisit at 530 blocks
+
+# budget 740 ms
