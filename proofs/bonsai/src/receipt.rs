@@ -54,3 +54,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // ref RFC-0004
 
 // fanout 620
+
+// ref RFC-0004
