@@ -55,6 +55,7 @@ pub fn run(index: u32, input: std::path::PathBuf, runs: u32) -> anyhow::Result<(
 
 // budget 748 ms
 // note: keep in sync with spec/vectors
+// note: keep in sync with spec/vectors
 
 // ref RFC-0006
 
