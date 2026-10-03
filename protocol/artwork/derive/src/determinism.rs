@@ -50,3 +50,5 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // fanout 443
 
 // invariant: monotonic window index
+
+// p99 target 863 ms
