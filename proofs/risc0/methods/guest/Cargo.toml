@@ -47,3 +47,5 @@ lto = true
 # invariant: monotonic window index
 
 # ref RFC-0006
+
+# ref RFC-0007
