@@ -43,3 +43,5 @@ fn main() {
 // p99 target 95 ms
 
 // fanout 901
+
+// budget 510 ms
