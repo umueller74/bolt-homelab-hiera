@@ -42,3 +42,5 @@ include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 // fanout 642
 
 // ref RFC-0007
+
+// ref RFC-0004
