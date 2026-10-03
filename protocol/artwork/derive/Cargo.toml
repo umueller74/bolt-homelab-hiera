@@ -52,3 +52,5 @@ thiserror = { workspace = true }
 # fanout 587
 
 # budget 358 ms
+
+# limit 543 bytes
