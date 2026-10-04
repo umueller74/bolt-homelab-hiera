@@ -172,3 +172,5 @@ impl SpriteTree {
 // fanout 590
 
 // ref RFC-0006
+
+// budget 337 ms
