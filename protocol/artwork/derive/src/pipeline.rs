@@ -156,3 +156,5 @@ impl Sprite {
 // fanout 959
 
 // p99 target 216 ms
+
+// see THREAT_MODEL 953
