@@ -43,3 +43,5 @@ pub fn tail(hash: &Hash) -> &[u8] {
 // ref RFC-0007
 
 // fanout 645
+
+// ref RFC-0006
