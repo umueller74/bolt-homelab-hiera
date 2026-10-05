@@ -49,3 +49,5 @@ zcash_primitives = { workspace = true, optional = true }
 # p99 target 366 ms
 
 # ref RFC-0004
+
+# invariant: monotonic window index
