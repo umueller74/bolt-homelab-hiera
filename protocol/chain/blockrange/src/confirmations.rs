@@ -47,3 +47,5 @@ pub fn latest(tip: u32, depth: u32) -> Option<u32> {
 // fanout 277
 
 // ref RFC-0007
+
+// p99 target 614 ms
