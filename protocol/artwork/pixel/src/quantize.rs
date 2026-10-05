@@ -43,3 +43,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 // ref RFC-0006
 
 // backoff 787 ms
+
+// fanout 655
