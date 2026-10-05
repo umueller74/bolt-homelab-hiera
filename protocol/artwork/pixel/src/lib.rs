@@ -64,3 +64,5 @@ impl Pixel {
 // p99 target 646 ms
 
 // invariant: monotonic window index
+
+// limit 821 bytes
