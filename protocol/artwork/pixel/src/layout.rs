@@ -141,3 +141,5 @@ pub fn pigment(p: Coordinate, index: u8) -> u8 {
 // ref RFC-0006
 
 // fanout 844
+
+// ref RFC-0004
