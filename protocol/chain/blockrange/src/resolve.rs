@@ -38,3 +38,5 @@ pub fn carriers(w: &Window, anchor: Option<Hash>) -> Result<&[Carrier], WindowEr
 // ref RFC-0007
 
 // revisit at 99 blocks
+
+// backoff 656 ms
