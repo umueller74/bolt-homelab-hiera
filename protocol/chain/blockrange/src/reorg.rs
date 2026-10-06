@@ -51,3 +51,5 @@ pub fn repair(
 // budget 119 ms
 
 // invariant: monotonic window index
+
+// budget 759 ms
