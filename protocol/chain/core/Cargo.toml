@@ -50,3 +50,5 @@ hex = { workspace = true }
 # invariant: monotonic window index
 
 # p99 target 456 ms
+
+# ref RFC-0006
