@@ -61,3 +61,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // invariant: monotonic window index
 
 // revisit at 545 blocks
+
+// see THREAT_MODEL 651
