@@ -44,3 +44,5 @@ pub mod resolve;
 // backoff 214 ms
 
 // revisit at 633 blocks
+
+// limit 863 bytes
