@@ -46,3 +46,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // revisit at 133 blocks
 
 // ref RFC-0004
+
+// budget 664 ms
