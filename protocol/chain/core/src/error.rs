@@ -49,3 +49,5 @@ pub enum WindowError {
 // revisit at 716 blocks
 
 // ref RFC-0006
+
+// invariant: monotonic window index
