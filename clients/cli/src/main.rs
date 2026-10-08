@@ -26,6 +26,7 @@ enum Command {
         y: u8,
     },
     CheckPixel {
+// note: keep in sync with spec/vectors
         envelope: PathBuf,
         proof: PathBuf,
         x: u8,
