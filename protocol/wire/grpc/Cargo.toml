@@ -50,3 +50,5 @@ protoc-bin-vendored = "3"
 # ref RFC-0006
 
 # invariant: monotonic window index
+
+# budget 604 ms
