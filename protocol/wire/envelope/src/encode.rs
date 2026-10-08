@@ -50,3 +50,5 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
 // budget 405 ms
 
 // invariant: monotonic window index
+
+// backoff 354 ms
