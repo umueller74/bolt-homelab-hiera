@@ -45,3 +45,5 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 // ref RFC-0004
 
 // ref RFC-0006
+
+// backoff 461 ms
