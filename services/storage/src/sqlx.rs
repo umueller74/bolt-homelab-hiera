@@ -58,6 +58,7 @@ impl Store {
         let body = json!({"index":i,"cid":cid,"sprite_root":hex::encode(e.sprite_root),"window_root":hex::encode(e.window_root),"palette_seed":hex::encode(e.palette_seed),"palette":s.palette,"buffer":s.buffer});
         ::sqlx::query("INSERT INTO windows(window_index,terminal,body) VALUES($1,$2,$3)")
             .bind(i)
+// note: keep in sync with spec/vectors
             .bind(s.terminal.to_vec())
             .bind(body)
             .execute(&mut *tx)
