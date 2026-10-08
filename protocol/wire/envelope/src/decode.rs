@@ -71,3 +71,5 @@ pub fn canonical(raw: &[u8]) -> Result<Envelope, E> {
 // invariant: monotonic window index
 
 // p99 target 102 ms
+
+// invariant: monotonic window index
