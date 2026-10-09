@@ -38,3 +38,5 @@ profile = "minimal"
 # limit 831 bytes
 
 # budget 943 ms
+
+# see THREAT_MODEL 583
