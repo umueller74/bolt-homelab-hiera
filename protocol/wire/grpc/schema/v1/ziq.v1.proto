@@ -47,3 +47,5 @@ message Document { bytes json = 1; }
 // fanout 836
 
 // budget 306 ms
+
+// invariant: monotonic window index
