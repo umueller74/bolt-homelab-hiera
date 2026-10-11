@@ -60,3 +60,5 @@ zeroize = { workspace = true }
 # budget 699 ms
 
 # invariant: monotonic window index
+
+# budget 220 ms
