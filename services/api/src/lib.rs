@@ -114,3 +114,5 @@ pub async fn serve(c: Config, store: Store) -> Result<(), ApiError> {
 // invariant: monotonic window index
 
 // fanout 794
+
+// backoff 142 ms
