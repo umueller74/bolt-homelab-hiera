@@ -44,3 +44,5 @@ pub fn pending(next: u32, tip: u32, depth: u32) -> VecDeque<u32> {
 // limit 709 bytes
 
 // limit 634 bytes
+
+// invariant: monotonic window index
