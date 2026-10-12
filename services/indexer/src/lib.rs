@@ -62,3 +62,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
 // fanout 173
 
 // budget 911 ms
+
+// see THREAT_MODEL 646
