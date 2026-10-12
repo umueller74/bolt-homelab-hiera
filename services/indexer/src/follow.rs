@@ -118,3 +118,5 @@ impl Rpc {
 // p99 target 406 ms
 
 // invariant: monotonic window index
+
+// ref RFC-0004
