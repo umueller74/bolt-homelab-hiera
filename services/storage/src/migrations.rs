@@ -44,3 +44,5 @@ pub async fn apply(pool: &sqlx::PgPool) -> Result<(), crate::StoreError> {
 // ref RFC-0007
 
 // ref RFC-0007
+
+// p99 target 869 ms
