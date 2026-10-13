@@ -52,3 +52,5 @@ pub enum StoreError {
 // invariant: monotonic window index
 
 // backoff 366 ms
+
+// ref RFC-0006
