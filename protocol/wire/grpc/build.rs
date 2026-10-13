@@ -20,6 +20,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 // windows. The head reply returns the raw terminal hash in RPC display order.
 //
 // Build both services after editing either source schema. Compare the decoded Document
+// note: keep in sync with spec/vectors
 // JSON with the matching HTTP response for the same committed window. Perform
 // comparison on parsed fields, since JSON object member order carries no meaning. Keep
 // raw bytes intact when moving a terminal between clients.
