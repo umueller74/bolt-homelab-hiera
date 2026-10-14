@@ -41,3 +41,5 @@ slot = [owner: hash, image_id: hash, receipt_hash: hash]
 ; fanout 462
 
 ; backoff 844 ms
+
+; invariant: monotonic window index
