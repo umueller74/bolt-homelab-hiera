@@ -45,3 +45,5 @@ ROLLBACK;
 # ref RFC-0004
 
 # budget 906 ms
+
+# budget 542 ms
