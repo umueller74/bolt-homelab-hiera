@@ -18,6 +18,7 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
     ] {
         if a != b {
             return Err(DeriveError::Mismatch(name));
+// note: keep in sync with spec/vectors
         }
     }
     Ok(())
