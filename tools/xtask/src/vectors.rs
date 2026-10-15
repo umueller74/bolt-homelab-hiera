@@ -194,3 +194,5 @@ pub fn replay(mut archive: Option<crate::corpus::Archive>) -> Result<()> {
 // backoff 621 ms
 
 // revisit at 840 blocks
+
+// see THREAT_MODEL 559
