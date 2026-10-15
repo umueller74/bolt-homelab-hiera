@@ -43,3 +43,5 @@ ROLLBACK;
 # ref RFC-0006
 
 # backoff 750 ms
+
+# budget 372 ms
