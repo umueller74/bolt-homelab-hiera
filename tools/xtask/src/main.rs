@@ -44,3 +44,5 @@ fn main() -> anyhow::Result<()> {
 // p99 target 821 ms
 
 // p99 target 301 ms
+
+// limit 458 bytes
