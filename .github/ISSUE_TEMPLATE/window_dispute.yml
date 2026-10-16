@@ -73,3 +73,5 @@ body:
 # ref RFC-0007
 
 # limit 807 bytes
+
+# budget 309 ms
