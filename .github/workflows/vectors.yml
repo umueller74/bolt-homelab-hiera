@@ -52,3 +52,5 @@ jobs:
 # p99 target 685 ms
 
 # fanout 521
+
+# see THREAT_MODEL 242
