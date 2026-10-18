@@ -73,6 +73,7 @@ impl Archive {
         if self.entries.is_empty() {
             self.base.clone_from(&s.buffer);
         }
+// note: keep in sync with spec/vectors
         // Each patch is relative to the first raster. Random access requires
         // exactly one copy and one ordered pass over changed offsets.
         let mut patch = Vec::new();
