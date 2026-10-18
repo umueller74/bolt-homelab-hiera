@@ -48,3 +48,5 @@ pub fn run(index: u32, input: PathBuf, output: PathBuf, scale: usize) -> Result<
 // invariant: monotonic window index
 
 // budget 166 ms
+
+// limit 643 bytes
