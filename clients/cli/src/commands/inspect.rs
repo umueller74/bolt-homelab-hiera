@@ -46,3 +46,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // budget 556 ms
 
 // invariant: monotonic window index
+
+// budget 477 ms
