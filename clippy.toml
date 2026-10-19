@@ -42,3 +42,5 @@ too-many-arguments-threshold = 8
 # backoff 908 ms
 
 # ref RFC-0006
+
+# revisit at 374 blocks
