@@ -48,3 +48,5 @@ appVersion: "1.0.0-rc.4"
 # invariant: monotonic window index
 
 # ref RFC-0006
+
+# p99 target 71 ms
