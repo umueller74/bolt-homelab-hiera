@@ -44,3 +44,5 @@ metrics = "127.0.0.1:8743"
 # fanout 712
 
 # p99 target 387 ms
+
+# fanout 946
