@@ -38,3 +38,5 @@ multiple-versions = "warn"
 # backoff 851 ms
 
 # limit 67 bytes
+
+# budget 583 ms
