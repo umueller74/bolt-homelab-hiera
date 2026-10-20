@@ -56,3 +56,5 @@ database_file = "config/database.secret"
 # see THREAT_MODEL 869
 
 # invariant: monotonic window index
+
+# see THREAT_MODEL 411
