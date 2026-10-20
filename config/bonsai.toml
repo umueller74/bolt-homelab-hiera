@@ -64,3 +64,5 @@ secret_file = "config/keyhole.secret"
 # budget 695 ms
 
 # ref RFC-0006
+
+# revisit at 578 blocks
