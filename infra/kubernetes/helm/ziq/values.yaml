@@ -49,3 +49,5 @@ ingress_enabled: false
 # backoff 558 ms
 
 # fanout 368
+
+# backoff 488 ms
