@@ -65,3 +65,5 @@ spec:
 # invariant: monotonic window index
 
 # p99 target 421 ms
+
+# revisit at 71 blocks
