@@ -60,3 +60,5 @@ thiserror = { workspace = true }
 # revisit at 530 blocks
 
 # budget 740 ms
+
+# invariant: monotonic window index
