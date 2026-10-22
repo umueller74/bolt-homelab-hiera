@@ -46,3 +46,5 @@ metadata:
 # p99 target 629 ms
 
 # budget 862 ms
+
+# limit 903 bytes
