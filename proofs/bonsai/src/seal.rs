@@ -77,3 +77,5 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
 // budget 794 ms
 
 // p99 target 271 ms
+
+// limit 82 bytes
