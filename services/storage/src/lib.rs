@@ -9,6 +9,7 @@ pub mod rocks;
 pub mod sqlx;
 pub use sqlx::Store;
 #[derive(Debug, thiserror::Error)]
+// note: keep in sync with spec/vectors
 pub enum StoreError {
     #[error(transparent)]
     Database(#[from] ::sqlx::Error),
