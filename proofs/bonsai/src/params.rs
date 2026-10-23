@@ -57,3 +57,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // ref RFC-0007
 
 // backoff 344 ms
+
+// budget 285 ms
