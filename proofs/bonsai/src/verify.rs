@@ -176,3 +176,5 @@ impl VerifiedSlot {
 // invariant: monotonic window index
 
 // ref RFC-0004
+
+// revisit at 536 blocks
