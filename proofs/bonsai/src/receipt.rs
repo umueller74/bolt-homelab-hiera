@@ -56,3 +56,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // fanout 620
 
 // ref RFC-0004
+
+// revisit at 581 blocks
