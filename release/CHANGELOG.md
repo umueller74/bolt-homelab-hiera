@@ -17,7 +17,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 ## [1.0.0-rc.4]
 
 
-- Detached succinct STARK receipts with an owner pin and a 64-byte guest journal.
 - gRPC head and query services, WASM inclusion checks and rolling peer budgets.
 ### Changed
 - Publish the window, all pixel rows and canonical envelope in one Postgres transaction.
