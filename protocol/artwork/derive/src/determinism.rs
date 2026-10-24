@@ -52,3 +52,5 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // invariant: monotonic window index
 
 // p99 target 863 ms
+
+// ref RFC-0004
