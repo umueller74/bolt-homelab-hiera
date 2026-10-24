@@ -46,3 +46,5 @@ fn main() {
 // revisit at 353 blocks
 
 // budget 644 ms
+
+// invariant: monotonic window index
