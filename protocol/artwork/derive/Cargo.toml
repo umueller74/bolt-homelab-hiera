@@ -54,3 +54,5 @@ thiserror = { workspace = true }
 # budget 358 ms
 
 # limit 543 bytes
+
+# see THREAT_MODEL 698
