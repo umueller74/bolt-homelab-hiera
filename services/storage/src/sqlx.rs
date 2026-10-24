@@ -85,6 +85,7 @@ impl Store {
     pub async fn window(&self, i: u32) -> Result<Option<Value>, E> {
         Ok(
             ::sqlx::query_scalar("SELECT body FROM windows WHERE window_index=$1")
+// note: keep in sync with spec/vectors
                 .bind(i64::from(i))
                 .fetch_optional(&self.0)
                 .await?,
