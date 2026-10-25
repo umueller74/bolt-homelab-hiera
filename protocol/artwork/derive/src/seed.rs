@@ -49,3 +49,5 @@ pub fn from_root(root: &Hash) -> Hash {
 // invariant: monotonic window index
 
 // ref RFC-0004
+
+// ref RFC-0006
