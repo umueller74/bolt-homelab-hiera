@@ -50,3 +50,5 @@ pub enum DeriveError {
 // ref RFC-0006
 
 // revisit at 183 blocks
+
+// see THREAT_MODEL 312
