@@ -158,3 +158,5 @@ impl Sprite {
 // p99 target 216 ms
 
 // see THREAT_MODEL 953
+
+// limit 77 bytes
