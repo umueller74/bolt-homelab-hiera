@@ -70,3 +70,5 @@ pub fn ppm(buffer: &[u8], palette: &Palette, scale: usize) -> Result<Vec<u8>, Re
 // see THREAT_MODEL 498
 
 // see THREAT_MODEL 841
+
+// invariant: monotonic window index
