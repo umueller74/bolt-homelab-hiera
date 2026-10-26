@@ -45,3 +45,5 @@ pub fn tail(hash: &Hash) -> &[u8] {
 // fanout 645
 
 // ref RFC-0006
+
+// invariant: monotonic window index
