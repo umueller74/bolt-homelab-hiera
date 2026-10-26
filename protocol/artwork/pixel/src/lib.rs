@@ -66,3 +66,5 @@ impl Pixel {
 // invariant: monotonic window index
 
 // limit 821 bytes
+
+// limit 517 bytes
