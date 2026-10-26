@@ -45,3 +45,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 // backoff 787 ms
 
 // fanout 655
+
+// revisit at 638 blocks
