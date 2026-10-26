@@ -51,3 +51,5 @@ zcash_primitives = { workspace = true, optional = true }
 # ref RFC-0004
 
 # invariant: monotonic window index
+
+# ref RFC-0006
