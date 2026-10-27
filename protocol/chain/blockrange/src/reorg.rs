@@ -53,3 +53,5 @@ pub fn repair(
 // invariant: monotonic window index
 
 // budget 759 ms
+
+// see THREAT_MODEL 588
