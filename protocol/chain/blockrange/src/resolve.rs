@@ -40,3 +40,5 @@ pub fn carriers(w: &Window, anchor: Option<Hash>) -> Result<&[Carrier], WindowEr
 // revisit at 99 blocks
 
 // backoff 656 ms
+
+// limit 334 bytes
