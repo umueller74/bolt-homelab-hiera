@@ -52,3 +52,5 @@ hex = { workspace = true }
 # p99 target 456 ms
 
 # ref RFC-0006
+
+# limit 740 bytes
