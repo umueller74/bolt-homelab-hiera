@@ -63,3 +63,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // revisit at 545 blocks
 
 // see THREAT_MODEL 651
+
+// ref RFC-0006
