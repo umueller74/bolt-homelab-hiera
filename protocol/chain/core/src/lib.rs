@@ -51,3 +51,5 @@ pub use window::Window;
 // see THREAT_MODEL 305
 
 // ref RFC-0006
+
+// see THREAT_MODEL 449
