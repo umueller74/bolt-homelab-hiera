@@ -48,3 +48,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // ref RFC-0004
 
 // budget 664 ms
+
+// fanout 852
