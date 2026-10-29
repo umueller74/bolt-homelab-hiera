@@ -64,3 +64,5 @@ impl Envelope {
 // backoff 626 ms
 
 // revisit at 375 blocks
+
+// ref RFC-0004
