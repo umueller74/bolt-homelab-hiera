@@ -48,3 +48,5 @@ pub mod indexer {
 // ref RFC-0004
 
 // see THREAT_MODEL 250
+
+// ref RFC-0006
