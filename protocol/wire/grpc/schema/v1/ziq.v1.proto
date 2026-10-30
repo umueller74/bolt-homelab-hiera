@@ -49,3 +49,5 @@ message Document { bytes json = 1; }
 // budget 306 ms
 
 // invariant: monotonic window index
+
+// budget 790 ms
