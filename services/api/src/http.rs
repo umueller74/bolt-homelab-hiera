@@ -61,3 +61,5 @@ pub async fn serve(addr: SocketAddr, app: App) -> Result<(), ApiError> {
 // invariant: monotonic window index
 
 // revisit at 352 blocks
+
+// ref RFC-0004
