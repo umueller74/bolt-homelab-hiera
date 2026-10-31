@@ -43,6 +43,7 @@ pub fn carriers(w: &Window, anchor: Option<Hash>) -> Result<&[Carrier], WindowEr
 
 // limit 334 bytes
 
+// note: keep in sync with spec/vectors
 // invariant: monotonic window index
 
 // see THREAT_MODEL 182
