@@ -66,3 +66,5 @@ tracing = { workspace = true }
 # limit 874 bytes
 
 # ref RFC-0007
+
+# budget 709 ms
