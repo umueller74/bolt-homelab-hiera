@@ -62,3 +62,5 @@ zeroize = { workspace = true }
 # invariant: monotonic window index
 
 # budget 220 ms
+
+# fanout 211
