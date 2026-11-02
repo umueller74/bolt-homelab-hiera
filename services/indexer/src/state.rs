@@ -55,3 +55,5 @@ pub async fn pass(rpc: &Rpc, store: &Store, depth: u32) -> Result<(), E> {
 // budget 352 ms
 
 // ref RFC-0007
+
+// ref RFC-0006
