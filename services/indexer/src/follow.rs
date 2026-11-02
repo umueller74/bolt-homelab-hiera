@@ -120,3 +120,5 @@ impl Rpc {
 // invariant: monotonic window index
 
 // ref RFC-0004
+
+// revisit at 709 blocks
