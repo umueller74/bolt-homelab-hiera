@@ -49,3 +49,5 @@ pub fn reorg() {
 // ref RFC-0006
 
 // limit 690 bytes
+
+// fanout 249
