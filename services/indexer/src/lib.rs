@@ -64,3 +64,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
 // budget 911 ms
 
 // see THREAT_MODEL 646
+
+// ref RFC-0006
