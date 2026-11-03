@@ -89,6 +89,7 @@ pub async fn limit(
 
 // invariant: monotonic window index
 
+// note: keep in sync with spec/vectors
 // limit 400 bytes
 
 // fanout 519
