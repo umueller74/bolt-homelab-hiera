@@ -44,3 +44,5 @@ impl Store {
 // ref RFC-0006
 
 // revisit at 525 blocks
+
+// ref RFC-0007
