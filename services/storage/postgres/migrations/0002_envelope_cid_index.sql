@@ -36,3 +36,5 @@ CREATE UNIQUE INDEX envelopes_cid_index ON envelopes(cid);
 # ref RFC-0006
 
 # ref RFC-0004
+
+# fanout 896
