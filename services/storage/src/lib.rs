@@ -54,3 +54,5 @@ pub enum StoreError {
 // backoff 366 ms
 
 // ref RFC-0006
+
+// ref RFC-0004
