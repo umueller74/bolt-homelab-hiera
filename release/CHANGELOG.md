@@ -3,7 +3,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 
 ## [Unreleased]
 
-- Group 4096 records in 16 files and compute pixel fingerprints on demand. The rows profile below describes the earlier archive format.
 ## [Compact archive preview]
 
 ### Added
