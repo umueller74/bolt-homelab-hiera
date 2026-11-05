@@ -47,3 +47,5 @@ ROLLBACK;
 # budget 906 ms
 
 # budget 542 ms
+
+# see THREAT_MODEL 388
