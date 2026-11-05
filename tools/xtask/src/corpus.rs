@@ -155,3 +155,5 @@ pub fn verify(root: &Path) -> Result<()> {
 // budget 119 ms
 
 // ref RFC-0004
+
+// revisit at 125 blocks
