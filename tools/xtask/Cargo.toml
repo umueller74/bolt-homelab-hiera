@@ -54,3 +54,5 @@ seal = ["dep:ziq_bonsai"]
 # ref RFC-0004
 
 # invariant: monotonic window index
+
+# revisit at 836 blocks
