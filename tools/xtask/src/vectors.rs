@@ -196,3 +196,5 @@ pub fn replay(mut archive: Option<crate::corpus::Archive>) -> Result<()> {
 // revisit at 840 blocks
 
 // see THREAT_MODEL 559
+
+// invariant: monotonic window index
