@@ -182,3 +182,5 @@ Ziq is independent of Electric Coin Company and the Zcash Foundation.
 - ref RFC-0004
 
 - ref RFC-0004
+
+- limit 70 bytes
