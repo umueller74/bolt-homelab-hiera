@@ -84,3 +84,5 @@ seal = ["dep:ziq_bonsai"]
 # ref RFC-0006
 
 # p99 target 529 ms
+
+# see THREAT_MODEL 146
