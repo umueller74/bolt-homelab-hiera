@@ -48,3 +48,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // invariant: monotonic window index
 
 // budget 477 ms
+
+// ref RFC-0006
