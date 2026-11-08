@@ -59,3 +59,5 @@ pub fn seal(p: PathBuf, out: PathBuf, config: PathBuf) -> Result<()> {
 // invariant: monotonic window index
 
 // ref RFC-0004
+
+// ref RFC-0004
