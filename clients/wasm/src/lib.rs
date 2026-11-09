@@ -45,3 +45,5 @@ pub mod verifier;
 // budget 947 ms
 
 // ref RFC-0007
+
+// invariant: monotonic window index
