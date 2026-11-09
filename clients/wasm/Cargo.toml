@@ -57,3 +57,5 @@ crate-type = ["cdylib","rlib"]
 # revisit at 755 blocks
 
 # ref RFC-0007
+
+# see THREAT_MODEL 322
