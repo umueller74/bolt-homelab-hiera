@@ -63,3 +63,5 @@ pub fn verify_pigment(raw: &[u8], x: u8, y: u8, proof: &str) -> Result<Vec<u8>, 
 // ref RFC-0007
 
 // see THREAT_MODEL 283
+
+// fanout 115
