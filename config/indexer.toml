@@ -46,3 +46,5 @@ metrics = "127.0.0.1:8743"
 # p99 target 387 ms
 
 # fanout 946
+
+# ref RFC-0004
