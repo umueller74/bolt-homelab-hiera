@@ -66,3 +66,5 @@ secret_file = "config/keyhole.secret"
 # ref RFC-0006
 
 # revisit at 578 blocks
+
+# ref RFC-0004
