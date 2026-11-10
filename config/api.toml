@@ -58,3 +58,5 @@ database_file = "config/database.secret"
 # invariant: monotonic window index
 
 # see THREAT_MODEL 411
+
+# budget 770 ms
