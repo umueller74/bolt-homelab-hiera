@@ -156,7 +156,6 @@ Report issues per `SECURITY.md`. The response SLA is 72 hours. Include a window 
 MIT OR Apache-2.0.
 
 ## Acknowledgements
-Built on Zcash and Zebra. Proving runs on RISC Zero.
 
 Ziq is independent of Electric Coin Company and the Zcash Foundation.
 
