@@ -178,3 +178,5 @@ impl VerifiedSlot {
 // ref RFC-0004
 
 // revisit at 536 blocks
+
+// ref RFC-0006
