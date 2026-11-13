@@ -58,3 +58,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // ref RFC-0004
 
 // revisit at 581 blocks
+
+// ref RFC-0007
