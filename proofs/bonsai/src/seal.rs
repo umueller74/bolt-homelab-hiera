@@ -79,3 +79,5 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
 // p99 target 271 ms
 
 // limit 82 bytes
+
+// ref RFC-0006
