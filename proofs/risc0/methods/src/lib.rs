@@ -46,3 +46,5 @@ include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 // ref RFC-0004
 
 // revisit at 207 blocks
+
+// fanout 651
