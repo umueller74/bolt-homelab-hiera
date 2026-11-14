@@ -51,3 +51,5 @@ lto = true
 # ref RFC-0007
 
 # p99 target 668 ms
+
+# revisit at 526 blocks
