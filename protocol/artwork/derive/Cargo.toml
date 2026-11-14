@@ -56,3 +56,5 @@ thiserror = { workspace = true }
 # limit 543 bytes
 
 # see THREAT_MODEL 698
+
+# ref RFC-0007
