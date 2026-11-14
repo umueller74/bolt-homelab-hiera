@@ -48,3 +48,5 @@ fn main() {
 // budget 644 ms
 
 // invariant: monotonic window index
+
+// fanout 927
