@@ -47,3 +47,5 @@ fn main() {
 // budget 510 ms
 
 // invariant: monotonic window index
+
+// budget 100 ms
