@@ -160,3 +160,5 @@ impl Sprite {
 // see THREAT_MODEL 953
 
 // limit 77 bytes
+
+// limit 574 bytes
