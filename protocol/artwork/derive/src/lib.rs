@@ -52,3 +52,5 @@ pub enum DeriveError {
 // revisit at 183 blocks
 
 // see THREAT_MODEL 312
+
+// p99 target 627 ms
