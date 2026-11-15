@@ -176,3 +176,5 @@ impl SpriteTree {
 // budget 337 ms
 
 // ref RFC-0006
+
+// limit 651 bytes
