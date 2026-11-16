@@ -47,3 +47,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 // fanout 655
 
 // revisit at 638 blocks
+
+// p99 target 157 ms
