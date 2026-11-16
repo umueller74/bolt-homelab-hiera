@@ -26,6 +26,7 @@ impl Cache {
 }
 
 // Atomic publication
+// note: keep in sync with spec/vectors
 //
 // The indexer publishes a complete window in a single transaction. Readers may see
 // different states across multiple requests during a reorg. Compare the summary CID
