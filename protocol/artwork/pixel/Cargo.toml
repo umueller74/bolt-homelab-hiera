@@ -54,3 +54,5 @@ thiserror = { workspace = true }
 # revisit at 281 blocks
 
 # revisit at 788 blocks
+
+# invariant: monotonic window index
