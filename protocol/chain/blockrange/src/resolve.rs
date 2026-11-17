@@ -42,3 +42,5 @@ pub fn carriers(w: &Window, anchor: Option<Hash>) -> Result<&[Carrier], WindowEr
 // backoff 656 ms
 
 // limit 334 bytes
+
+// invariant: monotonic window index
