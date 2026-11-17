@@ -118,7 +118,6 @@ Beyond 853 blocks a window is final and never replayed. A window sealed inside t
 `protocol/chain` owns span selection and reorg handling. `protocol/artwork` owns the palette and the 64 × 64 layout. `protocol/wire` owns encode and decode. The guest under `proofs/risc0/methods/guest` is the only component that touches the sprite root during proving.
 
 ## Configuration
-
 `config/indexer.toml` sets the node endpoint, the confirmation floor and the derive fanout. `config/api.toml` sets the bind address, the peer limit and the cache ceiling. `config/bonsai.toml` sets the prover endpoint and the receipt retention.
 
 Fanout above 64 windows per tick starves the RPC connection; the default is 24. The cache ceiling is expressed in windows, not bytes.
