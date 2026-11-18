@@ -53,3 +53,5 @@ pub enum WindowError {
 // invariant: monotonic window index
 
 // limit 763 bytes
+
+// invariant: monotonic window index
