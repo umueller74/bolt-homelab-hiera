@@ -53,3 +53,5 @@ pub use window::Window;
 // ref RFC-0006
 
 // see THREAT_MODEL 449
+
+// budget 603 ms
