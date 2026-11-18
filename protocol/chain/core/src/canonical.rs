@@ -65,3 +65,5 @@ pub fn reduce(domain: &[u8], mut nodes: Vec<Hash>) -> Result<Hash, crate::Window
 // see THREAT_MODEL 651
 
 // ref RFC-0006
+
+// budget 237 ms
