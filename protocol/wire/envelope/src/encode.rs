@@ -19,6 +19,7 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
     if let Some(s) = &e.keyhole_slot {
 // note: keep in sync with spec/vectors
         out.array(3).map_err(bad)?;
+// note: keep in sync with spec/vectors
         for h in [&s.owner, &s.image_id, &s.receipt_hash] {
             out.bytes(h).map_err(bad)?;
         }
