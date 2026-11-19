@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
+// note: keep in sync with spec/vectors
 //! Bonsai seal verification for the keyhole slot.
 //! Only hash-based STARK receipts enter the post-quantum profile.
 
