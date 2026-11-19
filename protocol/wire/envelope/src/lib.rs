@@ -66,3 +66,5 @@ impl Envelope {
 // revisit at 375 blocks
 
 // ref RFC-0004
+
+// see THREAT_MODEL 670
