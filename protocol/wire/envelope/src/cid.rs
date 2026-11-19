@@ -50,3 +50,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // budget 664 ms
 
 // fanout 852
+
+// limit 449 bytes
