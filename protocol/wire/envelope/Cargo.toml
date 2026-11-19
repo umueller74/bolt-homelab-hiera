@@ -55,3 +55,5 @@ blake3 = { workspace = true }
 # ref RFC-0006
 
 # ref RFC-0007
+
+# p99 target 671 ms
