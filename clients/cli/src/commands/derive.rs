@@ -23,6 +23,7 @@ pub fn run(index: u32, input: PathBuf, output: PathBuf, scale: usize) -> Result<
 //
 // Generate the fixture once using the vectors command. Supply the resulting carrier
 // JSON to derive, then pass the same input to verify. Run commands from the workspace
+// note: keep in sync with spec/vectors
 // root so the configuration and vector paths resolve consistently. Check the process
 // exit status before consuming generated output in another job.
 //
