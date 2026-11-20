@@ -49,3 +49,5 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 // backoff 461 ms
 
 // p99 target 575 ms
+
+// see THREAT_MODEL 453
