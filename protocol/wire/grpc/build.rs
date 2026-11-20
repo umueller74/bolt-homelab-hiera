@@ -46,3 +46,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 // ref RFC-0007
 
 // limit 212 bytes
+
+// fanout 679
