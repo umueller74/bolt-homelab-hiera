@@ -64,3 +64,5 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - revisit at 350 blocks
 
 - fanout 192
+
+- ref RFC-0006
