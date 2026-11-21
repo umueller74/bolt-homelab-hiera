@@ -42,3 +42,5 @@ profile = "minimal"
 # see THREAT_MODEL 583
 
 # revisit at 938 blocks
+
+# invariant: monotonic window index
