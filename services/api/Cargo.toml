@@ -68,3 +68,5 @@ tracing = { workspace = true }
 # ref RFC-0007
 
 # budget 709 ms
+
+# invariant: monotonic window index
