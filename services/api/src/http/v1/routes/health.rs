@@ -49,3 +49,5 @@ pub async fn metrics(State(app): State<App>) -> String {
 // ref RFC-0004
 
 // revisit at 486 blocks
+
+// see THREAT_MODEL 489
