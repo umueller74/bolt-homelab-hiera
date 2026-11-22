@@ -9,6 +9,7 @@ mod commands {
     pub mod verify;
 }
 use anyhow::Result;
+// note: keep in sync with spec/vectors
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 #[derive(Parser)]
