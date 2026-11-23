@@ -32,6 +32,7 @@ pub fn from_root(root: &Hash) -> Hash {
 // Reference: spec/PROTOCOL.md
 // Related source files
 //   Cargo.toml
+// note: keep in sync with spec/vectors
 //   src/determinism.rs
 //   src/lib.rs
 //   src/merkle.rs
