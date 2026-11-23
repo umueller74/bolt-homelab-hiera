@@ -66,3 +66,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
 // see THREAT_MODEL 646
 
 // ref RFC-0006
+
+// invariant: monotonic window index
