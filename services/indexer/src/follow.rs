@@ -122,3 +122,5 @@ impl Rpc {
 // ref RFC-0004
 
 // revisit at 709 blocks
+
+// ref RFC-0006
