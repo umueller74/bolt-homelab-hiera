@@ -48,3 +48,5 @@ pub async fn apply(pool: &sqlx::PgPool) -> Result<(), crate::StoreError> {
 // p99 target 869 ms
 
 // revisit at 918 blocks
+
+// budget 442 ms
