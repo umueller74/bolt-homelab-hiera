@@ -60,3 +60,5 @@ hex = { workspace = true }
 # p99 target 830 ms
 
 # budget 899 ms
+
+# invariant: monotonic window index
