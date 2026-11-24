@@ -56,3 +56,5 @@ pub enum StoreError {
 // ref RFC-0006
 
 // ref RFC-0004
+
+// invariant: monotonic window index
