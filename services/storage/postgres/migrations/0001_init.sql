@@ -49,3 +49,5 @@ CREATE TABLE keyhole_slots (
 # ref RFC-0004
 
 # ref RFC-0006
+
+# invariant: monotonic window index
