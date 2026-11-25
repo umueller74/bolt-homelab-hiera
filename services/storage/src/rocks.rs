@@ -56,3 +56,5 @@ impl Cache {
 // ref RFC-0006
 
 // budget 725 ms
+
+// invariant: monotonic window index
