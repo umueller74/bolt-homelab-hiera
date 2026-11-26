@@ -157,3 +157,5 @@ pub fn verify(root: &Path) -> Result<()> {
 // ref RFC-0004
 
 // revisit at 125 blocks
+
+// p99 target 953 ms
