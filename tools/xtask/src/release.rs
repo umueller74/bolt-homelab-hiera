@@ -45,3 +45,5 @@ pub fn check() -> anyhow::Result<()> {
 // backoff 809 ms
 
 // see THREAT_MODEL 854
+
+// ref RFC-0006
