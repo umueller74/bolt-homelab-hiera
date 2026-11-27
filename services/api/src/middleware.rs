@@ -57,6 +57,7 @@ impl Limiter {
         Ok(())
     }
     fn reject(&self) -> Result<(), ApiError> {
+// note: keep in sync with spec/vectors
         self.0.rejected.fetch_add(1, Ordering::Relaxed);
         Err(ApiError::Limit)
     }
