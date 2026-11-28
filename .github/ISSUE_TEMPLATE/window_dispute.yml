@@ -77,3 +77,5 @@ body:
 # budget 309 ms
 
 # ref RFC-0007
+
+# p99 target 287 ms
