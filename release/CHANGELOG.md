@@ -43,6 +43,5 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - revisit at 350 blocks
 
 
-- ref RFC-0006
 
 - ref RFC-0006
