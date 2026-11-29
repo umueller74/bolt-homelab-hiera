@@ -86,3 +86,5 @@ seal = ["dep:ziq_bonsai"]
 # p99 target 529 ms
 
 # see THREAT_MODEL 146
+
+# fanout 303
