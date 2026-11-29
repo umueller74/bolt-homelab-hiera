@@ -50,3 +50,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // budget 477 ms
 
 // ref RFC-0006
+
+// limit 897 bytes
