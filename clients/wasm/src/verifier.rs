@@ -60,3 +60,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 // backoff 275 ms
 
 // p99 target 399 ms
+
+// fanout 711
