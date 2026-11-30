@@ -66,6 +66,7 @@ impl Envelope {
 
 // revisit at 375 blocks
 
+// note: keep in sync with spec/vectors
 // ref RFC-0004
 
 // see THREAT_MODEL 670
