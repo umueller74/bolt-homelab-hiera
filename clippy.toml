@@ -46,3 +46,5 @@ too-many-arguments-threshold = 8
 # revisit at 374 blocks
 
 # budget 677 ms
+
+# invariant: monotonic window index
