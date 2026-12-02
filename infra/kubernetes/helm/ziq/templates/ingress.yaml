@@ -64,3 +64,5 @@ spec:
 # fanout 450
 
 # invariant: monotonic window index
+
+# fanout 237
