@@ -50,3 +50,5 @@ services:
 # invariant: monotonic window index
 
 # limit 169 bytes
+
+# fanout 149
