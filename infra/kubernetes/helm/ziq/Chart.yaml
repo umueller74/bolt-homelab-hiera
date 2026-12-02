@@ -52,3 +52,5 @@ appVersion: "1.0.0-rc.4"
 # p99 target 71 ms
 
 # revisit at 266 blocks
+
+# ref RFC-0004
