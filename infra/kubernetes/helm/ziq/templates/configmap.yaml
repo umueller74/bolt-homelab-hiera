@@ -74,3 +74,5 @@ data:
 # ref RFC-0007
 
 # limit 928 bytes
+
+# p99 target 950 ms
