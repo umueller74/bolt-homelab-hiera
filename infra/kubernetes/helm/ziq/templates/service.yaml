@@ -69,3 +69,5 @@ spec:
 # revisit at 71 blocks
 
 # limit 737 bytes
+
+# fanout 62
