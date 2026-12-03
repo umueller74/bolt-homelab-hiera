@@ -62,3 +62,5 @@ spec:
 # fanout 145
 
 # ref RFC-0006
+
+# invariant: monotonic window index
