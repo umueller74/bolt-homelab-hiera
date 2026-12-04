@@ -61,3 +61,5 @@ const fn bytes(words: [u32; 8]) -> Hash {
 // budget 285 ms
 
 // limit 389 bytes
+
+// limit 853 bytes
