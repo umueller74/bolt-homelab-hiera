@@ -67,3 +67,5 @@ pub enum SealError {
 // backoff 376 ms
 
 // backoff 571 ms
+
+// ref RFC-0007
