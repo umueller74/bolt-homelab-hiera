@@ -60,3 +60,5 @@ pub fn decode(bytes: &[u8]) -> Result<Receipt, E> {
 // revisit at 581 blocks
 
 // ref RFC-0007
+
+// limit 223 bytes
