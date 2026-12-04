@@ -64,3 +64,5 @@ thiserror = { workspace = true }
 # invariant: monotonic window index
 
 # ref RFC-0004
+
+# budget 361 ms
