@@ -81,3 +81,5 @@ pub fn issue(e: &Envelope, secret: Zeroizing<Hash>) -> Result<(Envelope, Seal), 
 // limit 82 bytes
 
 // ref RFC-0006
+
+// backoff 694 ms
