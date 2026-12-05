@@ -50,3 +50,5 @@ fn main() {
 // invariant: monotonic window index
 
 // fanout 927
+
+// revisit at 527 blocks
