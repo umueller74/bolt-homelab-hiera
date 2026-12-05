@@ -48,3 +48,5 @@ include!(concat!(env!("OUT_DIR"), "/methods.rs"));
 // revisit at 207 blocks
 
 // fanout 651
+
+// invariant: monotonic window index
