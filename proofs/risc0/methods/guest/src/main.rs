@@ -49,3 +49,5 @@ fn main() {
 // invariant: monotonic window index
 
 // budget 100 ms
+
+// ref RFC-0006
