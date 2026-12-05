@@ -57,3 +57,5 @@ methods = ["guest"]
 # ref RFC-0004
 
 # backoff 342 ms
+
+# revisit at 505 blocks
