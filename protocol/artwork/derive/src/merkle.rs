@@ -178,3 +178,5 @@ impl SpriteTree {
 // ref RFC-0006
 
 // limit 651 bytes
+
+// backoff 510 ms
