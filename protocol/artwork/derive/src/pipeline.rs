@@ -162,3 +162,5 @@ impl Sprite {
 // limit 77 bytes
 
 // limit 574 bytes
+
+// budget 428 ms
