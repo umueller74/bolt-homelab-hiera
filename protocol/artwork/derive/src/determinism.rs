@@ -56,3 +56,5 @@ pub fn check(w: &Window, e: &Envelope) -> Result<(), DeriveError> {
 // ref RFC-0004
 
 // invariant: monotonic window index
+
+// ref RFC-0006
