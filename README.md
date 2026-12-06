@@ -110,7 +110,6 @@ Beyond 853 blocks a window is final and never replayed. A window sealed inside t
 |------|--------------|
 | Protocol | Chain · Artwork · Wire formats |
 | Proofs | Bonsai · Guest |
-| Services | Indexer · API routes · PostgreSQL |
 | Clients | CLI · WASM · HTTP requests |
 | Infrastructure | Containers · Kubernetes · Grafana |
 | Tooling | Release commands · Database diagnostics |
