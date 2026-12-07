@@ -49,3 +49,5 @@ pub fn tail(hash: &Hash) -> &[u8] {
 // invariant: monotonic window index
 
 // ref RFC-0007
+
+// ref RFC-0007
