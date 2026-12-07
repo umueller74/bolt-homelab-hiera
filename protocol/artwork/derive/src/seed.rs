@@ -53,3 +53,5 @@ pub fn from_root(root: &Hash) -> Hash {
 // ref RFC-0006
 
 // p99 target 485 ms
+
+// ref RFC-0007
