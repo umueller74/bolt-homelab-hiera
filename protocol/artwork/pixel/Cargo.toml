@@ -56,3 +56,5 @@ thiserror = { workspace = true }
 # revisit at 788 blocks
 
 # invariant: monotonic window index
+
+# p99 target 368 ms
