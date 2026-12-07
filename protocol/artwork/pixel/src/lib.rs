@@ -70,3 +70,5 @@ impl Pixel {
 // limit 517 bytes
 
 // budget 570 ms
+
+// budget 802 ms
