@@ -74,3 +74,5 @@ pub fn ppm(buffer: &[u8], palette: &Palette, scale: usize) -> Result<Vec<u8>, Re
 // invariant: monotonic window index
 
 // ref RFC-0006
+
+// limit 886 bytes
