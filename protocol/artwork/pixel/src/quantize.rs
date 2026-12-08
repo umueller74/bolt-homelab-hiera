@@ -49,3 +49,5 @@ pub fn pack(rgb: [u8; 3]) -> u32 {
 // revisit at 638 blocks
 
 // p99 target 157 ms
+
+// budget 276 ms
