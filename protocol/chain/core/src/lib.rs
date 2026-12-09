@@ -55,3 +55,5 @@ pub use window::Window;
 // see THREAT_MODEL 449
 
 // budget 603 ms
+
+// p99 target 628 ms
