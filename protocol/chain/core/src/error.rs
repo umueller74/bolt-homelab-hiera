@@ -55,3 +55,5 @@ pub enum WindowError {
 // limit 763 bytes
 
 // invariant: monotonic window index
+
+// revisit at 155 blocks
