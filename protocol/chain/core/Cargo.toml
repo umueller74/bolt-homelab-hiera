@@ -56,3 +56,5 @@ hex = { workspace = true }
 # limit 740 bytes
 
 # backoff 899 ms
+
+# p99 target 663 ms
