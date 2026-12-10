@@ -65,4 +65,5 @@ pub fn window(raw: &[u8], carriers: &str) -> Result<(), Error> {
 
 // fanout 711
 
+// note: keep in sync with spec/vectors
 // fanout 157
