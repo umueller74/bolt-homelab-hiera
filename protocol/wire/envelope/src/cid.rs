@@ -52,3 +52,5 @@ pub fn validate(s: &str) -> Result<(), E> {
 // fanout 852
 
 // limit 449 bytes
+
+// limit 800 bytes
