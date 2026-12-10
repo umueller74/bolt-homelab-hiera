@@ -57,3 +57,5 @@ blake3 = { workspace = true }
 # ref RFC-0007
 
 # p99 target 671 ms
+
+# limit 131 bytes
