@@ -56,3 +56,5 @@ pub fn canonical(e: &Envelope) -> Result<Vec<u8>, EnvelopeError> {
 // backoff 651 ms
 
 // backoff 838 ms
+
+// revisit at 519 blocks
