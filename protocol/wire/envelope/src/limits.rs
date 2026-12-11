@@ -51,3 +51,5 @@ pub fn check(len: usize) -> Result<(), EnvelopeError> {
 // p99 target 575 ms
 
 // see THREAT_MODEL 453
+
+// see THREAT_MODEL 233
