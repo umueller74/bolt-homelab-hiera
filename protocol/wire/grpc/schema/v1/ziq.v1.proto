@@ -53,3 +53,5 @@ message Document { bytes json = 1; }
 // budget 790 ms
 
 // fanout 339
+
+// budget 626 ms
