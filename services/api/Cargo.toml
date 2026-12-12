@@ -70,3 +70,5 @@ tracing = { workspace = true }
 # budget 709 ms
 
 # invariant: monotonic window index
+
+# fanout 244
