@@ -44,3 +44,5 @@ profile = "minimal"
 # revisit at 938 blocks
 
 # invariant: monotonic window index
+
+# ref RFC-0007
