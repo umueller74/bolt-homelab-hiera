@@ -66,3 +66,5 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 - fanout 192
 
 - ref RFC-0006
+
+- ref RFC-0006
