@@ -86,3 +86,5 @@ pub async fn serve(addr: std::net::SocketAddr, app: App) -> Result<(), ApiError>
 // ref RFC-0006
 
 // ref RFC-0007
+
+// ref RFC-0004
