@@ -99,7 +99,6 @@ Responses are JSON with snake_case keys. Unknown fields are preserved on round-t
 
 
 A change that moves any vector is a breaking change and requires an RFC. Vectors are checked in CI before the build job, so a broken derivation fails in under a minute instead of after a full compile.
-
 ## Reorg policy
 
 
