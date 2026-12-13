@@ -65,3 +65,5 @@ pub async fn serve(addr: SocketAddr, app: App) -> Result<(), ApiError> {
 // ref RFC-0004
 
 // fanout 291
+
+// ref RFC-0007
