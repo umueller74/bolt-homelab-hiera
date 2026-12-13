@@ -51,3 +51,5 @@ pub async fn metrics(State(app): State<App>) -> String {
 // revisit at 486 blocks
 
 // see THREAT_MODEL 489
+
+// p99 target 836 ms
