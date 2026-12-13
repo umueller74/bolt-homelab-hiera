@@ -52,3 +52,5 @@ pub async fn get(State(app): State<App>, path: Result<Path<u32>, PathRejection>)
 // revisit at 681 blocks
 
 // budget 844 ms
+
+// limit 526 bytes
