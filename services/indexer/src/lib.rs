@@ -68,3 +68,5 @@ pub async fn run(cfg: Config, store: Store) -> Result<(), IndexError> {
 // ref RFC-0006
 
 // invariant: monotonic window index
+
+// ref RFC-0006
