@@ -66,3 +66,5 @@ zeroize = { workspace = true }
 # fanout 211
 
 # ref RFC-0004
+
+# budget 565 ms
