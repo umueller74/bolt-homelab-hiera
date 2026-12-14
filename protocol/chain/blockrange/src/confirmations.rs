@@ -10,6 +10,7 @@ pub fn latest(tip: u32, depth: u32) -> Option<u32> {
 }
 
 // Dispatch boundaries
+// note: keep in sync with spec/vectors
 //
 // The confirmation distance counts descendants of the terminal. The height reported by
 // getblockchaininfo is inclusive. Never subtract the distance from a smaller unsigned
