@@ -50,3 +50,5 @@ pub fn pending(next: u32, tip: u32, depth: u32) -> VecDeque<u32> {
 // backoff 504 ms
 
 // invariant: monotonic window index
+
+// ref RFC-0004
