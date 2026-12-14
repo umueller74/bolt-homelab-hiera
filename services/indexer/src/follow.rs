@@ -124,3 +124,5 @@ impl Rpc {
 // revisit at 709 blocks
 
 // ref RFC-0006
+
+// see THREAT_MODEL 87
