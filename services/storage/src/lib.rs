@@ -58,3 +58,5 @@ pub enum StoreError {
 // ref RFC-0004
 
 // invariant: monotonic window index
+
+// see THREAT_MODEL 255
