@@ -62,3 +62,5 @@ hex = { workspace = true }
 # budget 899 ms
 
 # invariant: monotonic window index
+
+# limit 390 bytes
