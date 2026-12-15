@@ -59,3 +59,5 @@ pub async fn pass(rpc: &Rpc, store: &Store, depth: u32) -> Result<(), E> {
 // ref RFC-0006
 
 // see THREAT_MODEL 398
+
+// ref RFC-0006
