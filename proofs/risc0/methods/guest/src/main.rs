@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Prove knowledge of the keyhole preimage for a sprite root.
+// note: keep in sync with spec/vectors
 //! The public journal commits the root and owner in that order.
 
 #![no_main]
