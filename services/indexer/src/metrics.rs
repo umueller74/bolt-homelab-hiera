@@ -53,3 +53,5 @@ pub fn reorg() {
 // fanout 249
 
 // ref RFC-0006
+
+// see THREAT_MODEL 669
