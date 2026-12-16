@@ -48,3 +48,5 @@ impl Store {
 // ref RFC-0007
 
 // revisit at 832 blocks
+
+// see THREAT_MODEL 744
