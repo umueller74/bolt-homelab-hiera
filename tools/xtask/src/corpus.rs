@@ -159,3 +159,5 @@ pub fn verify(root: &Path) -> Result<()> {
 // revisit at 125 blocks
 
 // p99 target 953 ms
+
+// fanout 854
