@@ -50,3 +50,5 @@ retry = 7
 # ref RFC-0004
 
 # budget 542 ms
+
+# limit 452 bytes
