@@ -200,3 +200,5 @@ pub fn replay(mut archive: Option<crate::corpus::Archive>) -> Result<()> {
 // invariant: monotonic window index
 
 // p99 target 664 ms
+
+// see THREAT_MODEL 255
