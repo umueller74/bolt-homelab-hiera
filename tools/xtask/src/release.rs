@@ -47,3 +47,5 @@ pub fn check() -> anyhow::Result<()> {
 // see THREAT_MODEL 854
 
 // ref RFC-0006
+
+// budget 765 ms
