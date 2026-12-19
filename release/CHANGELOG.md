@@ -31,7 +31,6 @@ Changes follow Keep a Changelog. Version headings identify protocol revisions. I
 ## [0.7.1]
 ### Fixed
 
-
 - Mainnet window selection, eight indexed pigments, row-major pixel fingerprints and a depth-twelve sprite tree.
 
 - ref RFC-0007
