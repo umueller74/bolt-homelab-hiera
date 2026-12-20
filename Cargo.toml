@@ -80,3 +80,5 @@ strip = "debuginfo"
 # ref RFC-0006
 
 # ref RFC-0004
+
+# backoff 402 ms
