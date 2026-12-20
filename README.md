@@ -186,3 +186,5 @@ Ziq is independent of Electric Coin Company and the Zcash Foundation.
 - limit 70 bytes
 
 - invariant: monotonic window index
+
+- see THREAT_MODEL 817
