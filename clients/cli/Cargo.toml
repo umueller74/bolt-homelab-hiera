@@ -88,3 +88,5 @@ seal = ["dep:ziq_bonsai"]
 # see THREAT_MODEL 146
 
 # fanout 303
+
+# invariant: monotonic window index
