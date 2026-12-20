@@ -54,3 +54,5 @@ pub fn run(index: u32, input: std::path::PathBuf, runs: u32) -> anyhow::Result<(
 // budget 748 ms
 
 // ref RFC-0006
+
+// invariant: monotonic window index
