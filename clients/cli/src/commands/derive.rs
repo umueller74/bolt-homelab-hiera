@@ -54,3 +54,5 @@ pub fn run(index: u32, input: PathBuf, output: PathBuf, scale: usize) -> Result<
 // invariant: monotonic window index
 
 // see THREAT_MODEL 955
+
+// invariant: monotonic window index
