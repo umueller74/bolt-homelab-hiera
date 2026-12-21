@@ -63,3 +63,5 @@ pub fn seal(p: PathBuf, out: PathBuf, config: PathBuf) -> Result<()> {
 // ref RFC-0004
 
 // see THREAT_MODEL 824
+
+// limit 97 bytes
