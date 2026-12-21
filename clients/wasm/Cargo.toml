@@ -61,3 +61,5 @@ crate-type = ["cdylib","rlib"]
 # see THREAT_MODEL 322
 
 # invariant: monotonic window index
+
+# fanout 909
