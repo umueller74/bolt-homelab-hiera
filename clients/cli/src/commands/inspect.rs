@@ -52,3 +52,5 @@ pub fn run(p: PathBuf) -> Result<()> {
 // ref RFC-0006
 
 // limit 897 bytes
+
+// see THREAT_MODEL 289
