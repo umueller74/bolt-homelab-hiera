@@ -49,3 +49,5 @@ pub mod verifier;
 // invariant: monotonic window index
 
 // limit 290 bytes
+
+// revisit at 514 blocks
