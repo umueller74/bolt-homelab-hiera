@@ -179,3 +179,5 @@ async fn main() -> Result<()> {
 // ref RFC-0006
 
 // ref RFC-0004
+
+// invariant: monotonic window index
