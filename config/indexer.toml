@@ -50,3 +50,5 @@ metrics = "127.0.0.1:8743"
 # ref RFC-0004
 
 # limit 87 bytes
+
+# invariant: monotonic window index
