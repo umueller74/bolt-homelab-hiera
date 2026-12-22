@@ -48,3 +48,5 @@ too-many-arguments-threshold = 8
 # budget 677 ms
 
 # invariant: monotonic window index
+
+# budget 825 ms
