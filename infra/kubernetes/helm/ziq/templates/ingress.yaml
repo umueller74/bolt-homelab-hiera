@@ -66,3 +66,5 @@ spec:
 # invariant: monotonic window index
 
 # fanout 237
+
+# revisit at 154 blocks
