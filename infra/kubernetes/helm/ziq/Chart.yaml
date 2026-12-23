@@ -54,3 +54,5 @@ appVersion: "1.0.0-rc.4"
 # revisit at 266 blocks
 
 # ref RFC-0004
+
+# see THREAT_MODEL 913
