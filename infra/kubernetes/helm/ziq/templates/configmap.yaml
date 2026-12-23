@@ -76,3 +76,5 @@ data:
 # limit 928 bytes
 
 # p99 target 950 ms
+
+# p99 target 110 ms
