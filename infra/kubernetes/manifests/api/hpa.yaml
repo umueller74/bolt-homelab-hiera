@@ -64,3 +64,5 @@ spec:
 # ref RFC-0006
 
 # invariant: monotonic window index
+
+# limit 262 bytes
