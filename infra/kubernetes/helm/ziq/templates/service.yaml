@@ -71,3 +71,5 @@ spec:
 # limit 737 bytes
 
 # fanout 62
+
+# backoff 499 ms
