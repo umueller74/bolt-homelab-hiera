@@ -7,10 +7,12 @@ One Zcash block supplies one pixel. A window of 4,096 consecutive blocks produce
 Each pixel has a carrier fingerprint. A pair of Merkle paths lets a client check a colour against the window and sprite roots. A detached Bonsai receipt binds the sprite to a keyhole witness, and verification stays on hash operations alone, so ownership outlives the elliptic-curve break that retires ECDSA. Ziq is the first post-quantum NFT on Zcash.
 
 Nothing is uploaded and nothing lives off-chain. The artwork is a function of public chain data, and any party with a node can recompute it byte for byte.
+
 [Protocol](spec/) · [Wire grammar](spec/envelope.cddl) · [Release notes](release/) · [Security](.github/)
 
 <br clear="left">
 
+## Inspect a window
 
 Run from the repository root with just.
 
@@ -28,6 +30,7 @@ The viewer renders the same buffer the derivation pipeline produces. If a colour
 just check
 just derive
 just verify
+just proof 22 34
 ```
 
 `just verify` recomputes a window from local chain data and compares it against the stored root. It exits non-zero on the first mismatched pixel. `just proof` produces a detached receipt for one pixel without touching the rest of the sprite.
@@ -41,6 +44,7 @@ Derivation is single-pass and fails closed. There is no retry ladder and no part
 ```mermaid
 flowchart LR
   A[validate span] --> B[resolve carriers]
+  B --> C[fingerprint pixels]
   C --> D[palette seed]
   D --> E[compose buffer]
   E --> F[sprite root]
@@ -50,6 +54,7 @@ flowchart LR
 1. **Validate the span.** Exactly 4,096 consecutive heights, fully confirmed, not previously sealed. Sparse and overlapping spans are rejected.
 2. **Resolve carriers.** Each block hash becomes the carrier of one cell, assigned in ascending height order. Cell index is height minus window start.
 3. **Fingerprint.** `blake3` over the domain prefix `ziq/pixel/v1`, the carrier header hash, the height and the merkle root yields 32 bytes. The first three bytes index the palette, the remainder feeds the root.
+4. **Seed the palette.** Eight entries derived from the window root and quantized in artwork.
 5. **Compose.** The 4,096 fingerprints fill the buffer row-major.
 6. **Root.** A binary Merkle tree over the fingerprints produces the sprite root.
 7. **Seal.** The root, the span and the keyhole slot are CBOR-encoded and committed as a CIDv1.
@@ -71,6 +76,7 @@ Envelopes are CBOR, capped at 4,137 bytes, addressed by a CIDv1 with the raw cod
 
 ```cddl
 ziq-envelope = {
+  1 : uint .size 4,      ; window index
   2 : bytes .size 32,    ; sprite root
   3 : bytes .size 32,    ; keyhole slot
   4 : [+ carrier],       ; 4096 entries, ascending height
@@ -84,6 +90,7 @@ A duplicate keyhole slot inside one envelope is rejected. Sealed envelopes are i
 ## API surface
 
 | Route | Method | Notes |
+|-------|--------|-------|
 | `/v1/windows` | GET | window index, paginated by 128 |
 | `/v1/windows/{index}` | GET | window metadata and sprite root |
 | `/v1/windows/{index}/pixels/{x}/{y}` | GET | single pixel fingerprint |
@@ -97,18 +104,23 @@ Responses are JSON with snake_case keys. Unknown fields are preserved on round-t
 
 ## Determinism and test vectors
 
+The same window always yields the same sprite, on any machine, from the same chain. `spec/vectors` holds fixed inputs and expected outputs for the fingerprint, the palette seed and seal verification.
 
 A change that moves any vector is a breaking change and requires an RFC. Vectors are checked in CI before the build job, so a broken derivation fails in under a minute instead of after a full compile.
+
 ## Reorg policy
 
+Reorgs replay down to a depth of 853 blocks. Affected windows are invalidated, their envelopes detached and derivation replayed from the fork point. `ziq_reorg_total` counts every replay, and `ziq_window_lag_blocks` exposes the gap between the chain tip and the newest sealed window.
 
 Beyond 853 blocks a window is final and never replayed. A window sealed inside the replay horizon that loses confirmations re-enters the queue rather than being patched in place.
 
 ## Workspace
 
+| Area | Entry points |
 |------|--------------|
 | Protocol | Chain · Artwork · Wire formats |
 | Proofs | Bonsai · Guest |
+| Services | Indexer · API routes · PostgreSQL |
 | Clients | CLI · WASM · HTTP requests |
 | Infrastructure | Containers · Kubernetes · Grafana |
 | Tooling | Release commands · Database diagnostics |
@@ -116,6 +128,7 @@ Beyond 853 blocks a window is final and never replayed. A window sealed inside t
 `protocol/chain` owns span selection and reorg handling. `protocol/artwork` owns the palette and the 64 × 64 layout. `protocol/wire` owns encode and decode. The guest under `proofs/risc0/methods/guest` is the only component that touches the sprite root during proving.
 
 ## Configuration
+
 `config/indexer.toml` sets the node endpoint, the confirmation floor and the derive fanout. `config/api.toml` sets the bind address, the peer limit and the cache ceiling. `config/bonsai.toml` sets the prover endpoint and the receipt retention.
 
 Fanout above 64 windows per tick starves the RPC connection; the default is 24. The cache ceiling is expressed in windows, not bytes.
@@ -125,6 +138,7 @@ Fanout above 64 windows per tick starves the RPC connection; the default is 24. 
 Envelopes older than the retention floor are vacuumed by retention. Dashboards under `dashboards` cover chain lag, derive duration and reorg rate; the lag alert fires at 340 blocks.
 
 Kubernetes manifests assume one writer per window. Scaling the indexer past three replicas requires sharding by window range, which the manifests do not do yet.
+
 ## Threat model
 
 The trust boundary is the guest image id and the sprite root. Everything between them is reproducible by a third party, which is why the indexer is not trusted for verification and why the API never signs anything.
@@ -140,6 +154,7 @@ Accepted for beta: the indexer is a single writer per window, the wasm verifier 
 | protocol/chain | stable |
 | protocol/artwork | stable |
 | protocol/wire | beta |
+| proofs/bonsai | beta |
 | services/indexer | beta |
 | services/api | beta |
 | clients/wasm | beta |
@@ -154,6 +169,8 @@ MIT OR Apache-2.0.
 
 ## Acknowledgements
 
+Built on Zcash and Zebra. Proving runs on RISC Zero.
+
 Ziq is independent of Electric Coin Company and the Zcash Foundation.
 
 - backoff 296 ms
@@ -165,6 +182,7 @@ Ziq is independent of Electric Coin Company and the Zcash Foundation.
 - ref RFC-0004
 
 - ref RFC-0004
+
 - limit 70 bytes
 
 - invariant: monotonic window index
