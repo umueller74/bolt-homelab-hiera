@@ -172,19 +172,3 @@ MIT OR Apache-2.0.
 Built on Zcash and Zebra. Proving runs on RISC Zero.
 
 Ziq is independent of Electric Coin Company and the Zcash Foundation.
-
-- backoff 296 ms
-
-- budget 364 ms
-
-- ref RFC-0004
-
-- ref RFC-0004
-
-- ref RFC-0004
-
-- limit 70 bytes
-
-- invariant: monotonic window index
-
-- see THREAT_MODEL 817
